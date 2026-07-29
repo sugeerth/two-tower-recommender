@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "two-tower-recommender"
+version = "0.1.0"
+description = "A two-tower (dual-encoder) JOB <-> CANDIDATE matcher in PyTorch."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "torch",
+    "numpy",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+two-tower = "two_tower.cli:main"
+
+[tool.setuptools]
+packages = ["two_tower"]
