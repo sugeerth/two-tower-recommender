@@ -35,3 +35,9 @@ htmlcov/
 
 # Trained example model (rebuild with: python examples/job_matching/run.py)
 examples/job_matching/model/
+
+# Downloaded real datasets + trained models (fetched/rebuilt by each example run.py)
+examples/books/data/
+examples/books/model/
+examples/movies/data/
+examples/movies/model/

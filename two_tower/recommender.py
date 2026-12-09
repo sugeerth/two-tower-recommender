@@ -25,13 +25,14 @@ Example::
 
 from __future__ import annotations
 
+import base64
 import json
 import math
 import random
 from collections import Counter
 from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
-from typing import Any, Callable, Iterable, Mapping, Sequence
+from typing import Any, Callable, Iterable, Mapping, Optional, Sequence
 
 import numpy as np
 import torch
@@ -39,7 +40,7 @@ from torch.optim import AdamW
 
 from .data import collate
 from .device import get_device
-from .features import Record, featurize, record_to_text
+from .features import Record, featurize
 from .losses import masked_in_batch_softmax_loss
 from .model import TwoTowerModel
 
@@ -73,6 +74,9 @@ class RecommenderConfig:
     seed: int = 0
     patience: int = 5  # early-stopping patience (epochs) when validating
     eval_k: int = 10
+    # For history-style queries (see two_tower.history): the query field that
+    # lists already-consumed item ids. Those items are never recommended back.
+    history_field: Optional[str] = None
 
     @classmethod
     def from_dict(cls, d: Mapping[str, Any]) -> "RecommenderConfig":
@@ -128,7 +132,7 @@ class Recommender:
         self._item_ids: list[str] = []
         self._item_emb: torch.Tensor = torch.empty(0, 0)
         self._query_ids: list[str] = []
-        self._query_emb: torch.Tensor = torch.empty(0, 0)
+        self._query_emb: torch.Tensor | None = None
 
     # ------------------------------------------------------------------ text
     def _tokens(self, record: Record) -> list[str]:
@@ -180,8 +184,20 @@ class Recommender:
     def _reindex(self) -> None:
         self._item_ids = list(self.items)
         self._item_emb = self._encode([self.items[i] for i in self._item_ids], "item")
-        self._query_ids = list(self.queries)
-        self._query_emb = self._encode([self.queries[q] for q in self._query_ids], "query")
+        self._query_emb = None  # query index is built lazily (only reverse search needs it)
+
+    def _query_index(self) -> tuple[list[str], torch.Tensor]:
+        if self._query_emb is None:
+            self._query_ids = list(self.queries)
+            self._query_emb = self._encode([self.queries[q] for q in self._query_ids], "query")
+        return self._query_ids, self._query_emb
+
+    def _history_ban(self, record: Record) -> set[str]:
+        field_name = self.config.history_field
+        if not field_name or not isinstance(record, Mapping):
+            return set()
+        value = record.get(field_name) or []
+        return {str(v) for v in (value if isinstance(value, (list, tuple, set)) else [value])}
 
     # --------------------------------------------------------------- training
     def fit(
@@ -191,6 +207,7 @@ class Recommender:
         interactions: Iterable[tuple[Any, Any]],
         val_interactions: Iterable[tuple[Any, Any]] | None = None,
         verbose: bool = True,
+        store_queries: bool = True,
     ) -> "Recommender":
         """Train on positive ``(query_id, item_id)`` interactions.
 
@@ -202,6 +219,9 @@ class Recommender:
             val_interactions: Optional held-out pairs; enables per-epoch
                 Recall@K / MRR reporting, early stopping and best-epoch restore.
             verbose: Print one line per epoch.
+            store_queries: Keep the training queries afterwards (needed for
+                ``recommend("<known id>")`` and reverse search). Set False for
+                large generated training sets, e.g. from ``sequence_examples``.
         """
         cfg = self.config
         _set_seed(cfg.seed)
@@ -279,6 +299,8 @@ class Recommender:
 
         if best_state is not None:
             self.model.load_state_dict(best_state)
+        if not store_queries:
+            self.queries, self.seen = {}, {}
         self._reindex()
         return self
 
@@ -324,7 +346,7 @@ class Recommender:
         """
         qid, record = self._resolve(query, "query")
         q = self._encode([record], "query")
-        banned = set(exclude)
+        banned = set(exclude) | self._history_ban(record)
         if exclude_seen and qid is not None:
             banned |= self.seen.get(qid, set())
         return self._search(q[0], self._item_ids, self._item_emb, self.items, k, banned, filter_fn, record if explain else None)
@@ -340,7 +362,8 @@ class Recommender:
         """Reverse direction: top-k queries for an item (e.g. best candidates for a job)."""
         _, record = self._resolve(item, "item")
         v = self._encode([record], "item")
-        return self._search(v[0], self._query_ids, self._query_emb, self.queries, k, set(exclude), filter_fn, record if explain else None)
+        ids, matrix = self._query_index()
+        return self._search(v[0], ids, matrix, self.queries, k, set(exclude), filter_fn, record if explain else None)
 
     def similar_items(self, item: Record | str, k: int = 10, explain: bool = False) -> list[Match]:
         """Items most similar to an item, in item-embedding space."""
@@ -397,39 +420,60 @@ class Recommender:
         self._reindex()
 
     # ------------------------------------------------------------ evaluation
-    def evaluate(self, interactions: Iterable[tuple[Any, Any]], k: int = 10, exclude_seen: bool = True) -> dict[str, float]:
+    def evaluate(
+        self,
+        interactions: Iterable[tuple[Any, Any]],
+        k: int = 10,
+        exclude_seen: bool = True,
+        queries: Mapping[str, Record] | None = None,
+    ) -> dict[str, float]:
         """Ranking metrics over held-out interactions, grouped by query.
+
+        Args:
+            interactions: Held-out ``(query_id, item_id)`` positives.
+            k: Cut-off for recall / hit rate / NDCG.
+            exclude_seen: Hide each query's *training* positives (and, with
+                ``history_field`` set, its history items) from the ranking.
+            queries: Records for query ids not stored in the model (e.g.
+                held-out users). Falls back to the model's own queries.
 
         Returns ``recall@k``, ``hit_rate@k``, ``ndcg@k`` and ``mrr``.
         """
+        store = dict(self.queries)
+        if queries:
+            store.update({str(q): r for q, r in queries.items()})
         relevant: dict[str, set[str]] = {}
         for q, i in interactions:
             q, i = str(q), str(i)
-            if q in self.queries and i in self.items:
+            if q in store and i in self.items:
                 relevant.setdefault(q, set()).add(i)
         if not relevant:
             return {f"recall@{k}": 0.0, f"hit_rate@{k}": 0.0, f"ndcg@{k}": 0.0, "mrr": 0.0}
 
         qids = list(relevant)
-        q_emb = self._encode([self.queries[q] for q in qids], "query")
-        scores = q_emb @ self._item_emb.T
         col = {iid: n for n, iid in enumerate(self._item_ids)}
         recall = hit = ndcg = mrr = 0.0
-        for row, q in enumerate(qids):
-            s = scores[row].clone()
-            if exclude_seen:
-                for i in self.seen.get(q, ()):  # hide training positives
-                    if i not in relevant[q] and i in col:
-                        s[col[i]] = -math.inf
-            ranked = [self._item_ids[n] for n in torch.argsort(s, descending=True).tolist()]
-            rel = relevant[q]
-            top = ranked[:k]
-            hits = [n for n, i in enumerate(top) if i in rel]
-            recall += len(hits) / len(rel)
-            hit += 1.0 if hits else 0.0
-            ndcg += sum(1 / math.log2(n + 2) for n in hits) / sum(1 / math.log2(n + 2) for n in range(min(k, len(rel))))
-            first = next((n for n, i in enumerate(ranked) if i in rel), None)
-            mrr += 1.0 / (first + 1) if first is not None else 0.0
+        for s0 in range(0, len(qids), 512):
+            chunk = qids[s0 : s0 + 512]
+            scores = self._encode([store[q] for q in chunk], "query") @ self._item_emb.T
+            for row, q in enumerate(chunk):
+                rel = relevant[q]
+                s = scores[row]
+                if exclude_seen:
+                    hide = (self.seen.get(q, set()) | self._history_ban(store[q])) - rel
+                    idx = [col[i] for i in hide if i in col]
+                    if idx:
+                        s[idx] = -math.inf
+                rel_idx = torch.tensor([col[i] for i in rel])
+                # rank of each relevant item = number of items scoring strictly higher
+                ranks = (s[None, :] > s[rel_idx][:, None]).sum(dim=1).sort().values.tolist()
+                hits = [r for r in ranks if r < k]
+                recall += len(hits) / len(rel)
+                hit += 1.0 if hits else 0.0
+                ndcg += sum(1 / math.log2(r + 2) for r in hits) / sum(
+                    1 / math.log2(n + 2) for n in range(min(k, len(rel)))
+                )
+                mrr += 1.0 / (ranks[0] + 1)
         n = len(qids)
         return {f"recall@{k}": recall / n, f"hit_rate@{k}": hit / n, f"ndcg@{k}": ndcg / n, "mrr": mrr / n}
 
@@ -473,31 +517,82 @@ class Recommender:
         return rec
 
     def export_web(
-        self, path: str | Path, decimals: int = 4, max_queries: int = 50, meta: Mapping[str, Any] | None = None
+        self,
+        path: str | Path,
+        items: Sequence[str] | None = None,
+        examples: Mapping[str, Record] | None = None,
+        meta: Mapping[str, Any] | None = None,
+        query_builder: Mapping[str, Any] | None = None,
+        quantize: bool = True,
+        max_queries: int = 50,
     ) -> Path:
         """Export a compact JSON bundle the browser demo (``web/``) can run.
 
-        Contains the vocab, the *query tower* weights, and precomputed item
-        embeddings -- enough to embed arbitrary new queries client-side and
-        rank all items with no server at all.
+        The bundle holds the vocabulary, the *query tower* weights and
+        precomputed item embeddings: enough to embed brand-new queries in the
+        browser and rank items with no server.
+
+        Args:
+            path: Output ``.json`` path.
+            items: Subset of item ids to ship (default: all), e.g. the most
+                popular few thousand of a large catalog.
+            examples: Example queries to offer in the UI (default: the first
+                ``max_queries`` stored queries).
+            meta: Free-form metadata (titles, metrics...) passed to the page.
+            query_builder: How the page builds queries, e.g.
+                ``{"type": "history", "fields": [...], "max_len": 50}``. For
+                history builders the vocabulary is pruned to the tokens the
+                shipped items can produce, which keeps bundles small.
+            quantize: Store big matrices as int8 with per-row scales (~4x
+                smaller, ranking essentially unchanged). Small weights stay float32.
         """
+        from .history import history_record
+
         model = self._require_model()
         tower = model.candidate_tower
-        r = lambda t: np.round(t.detach().cpu().numpy().astype(np.float64), decimals).tolist()  # noqa: E731
+        item_ids = [str(i) for i in items] if items is not None else list(self._item_ids)
+        col = {iid: n for n, iid in enumerate(self._item_ids)}
+        item_emb = self._item_emb[[col[i] for i in item_ids]]
+        if examples is None:
+            examples = {q: self.queries[q] for q in list(self.queries)[:max_queries]}
+
+        keep = list(range(len(self.itos)))
+        qb = dict(query_builder or {})
+        if qb.get("type") == "history":
+            fields_ = qb.get("fields", [])
+            hf = qb.get("history_field", self.config.history_field or "liked_ids")
+            wanted: set[str] = set()
+            for i in item_ids:
+                wanted.update(self._tokens(history_record([i], self.items, fields_, 1, hf)))
+            for r in examples.values():
+                wanted.update(self._tokens(r))
+            keep = [0, 1] + [n for n, t in enumerate(self.itos) if n > 1 and t in wanted]
+        vocab = [self.itos[n] for n in keep]
+        emb = tower.embedding.weight.detach().cpu()[keep]
+
+        def enc(t: torch.Tensor, q: bool) -> dict[str, Any]:
+            a = t.detach().cpu().float().numpy()
+            if q and a.ndim == 2:
+                scale = np.abs(a).max(axis=1) / 127.0
+                scale[scale == 0] = 1.0
+                qa = np.clip(np.round(a / scale[:, None]), -127, 127).astype(np.int8)
+                return {"dtype": "i8", "shape": list(a.shape), "scale": [float(f"{x:.6g}") for x in scale],
+                        "b64": base64.b64encode(qa.tobytes()).decode()}
+            return {"dtype": "f32", "shape": list(a.shape), "b64": base64.b64encode(a.astype("<f4").tobytes()).decode()}
+
         bundle = {
-            "format_version": FORMAT_VERSION,
+            "format_version": 2,
             "meta": dict(meta or {}),
+            "query_builder": qb or {"type": "record"},
+            "history_field": self.config.history_field,
             "bigrams": self.config.bigrams,
-            "vocab": self.itos,
-            "embedding": r(tower.embedding.weight),
-            "w1": r(tower.mlp[0].weight), "b1": r(tower.mlp[0].bias),
-            "w2": r(tower.mlp[2].weight), "b2": r(tower.mlp[2].bias),
-            "items": [{"id": i, "record": self.items[i], "text": record_to_text(self.items[i])} for i in self._item_ids],
-            "item_embeddings": r(self._item_emb),
-            "examples": [
-                {"id": q, "record": self.queries[q], "text": record_to_text(self.queries[q])}
-                for q in self._query_ids[:max_queries]
-            ],
+            "vocab": vocab,
+            "embedding": enc(emb, quantize),
+            "w1": enc(tower.mlp[0].weight, False), "b1": enc(tower.mlp[0].bias, False),
+            "w2": enc(tower.mlp[2].weight, False), "b2": enc(tower.mlp[2].bias, False),
+            "items": [{"id": i, "record": self.items[i]} for i in item_ids],
+            "item_embeddings": enc(item_emb, quantize),
+            "examples": [{"id": q, "record": r} for q, r in examples.items()],
         }
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)

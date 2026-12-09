@@ -167,7 +167,7 @@ def test_server(fitted):
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
 def test_web_port_matches_python(fitted, tmp_path):
     """The JavaScript query tower in web/ must reproduce PyTorch's ranking."""
-    bundle = fitted.export_web(tmp_path / "model.json", decimals=6)
+    bundle = fitted.export_web(tmp_path / "model.json", quantize=False)
     queries = ["coffee lover", {"interest": "running", "bio": "Trail runs, GPS-watch!"}, "zzz unknown words"]
     script = f"""
       const T = require({json.dumps(str(ROOT / 'web' / 'twotower.js'))});
