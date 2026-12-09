@@ -1,0 +1,501 @@
+id,title,company,location,seniority,skills,description
+J0000,Staff Data Platform Engineer,QuietHarbor,Remote,staff,sql;aws;snowflake;python;airflow;dbt,"You will design and ship data eng services used by millions, working closely with product."
+J0001,Senior React Developer,BlueSystems,San Francisco,senior,typescript;css;nextjs,"You will design and ship frontend services used by millions, working closely with product."
+J0002,Junior Infrastructure Engineer,NorthGrid,Austin,junior,go;aws;kubernetes,"You will design and ship devops services used by millions, working closely with product."
+J0003,Senior Android Engineer,MapleSystems,Remote,senior,graphql;ios;android;react-native;kotlin;typescript,"You will design and ship mobile services used by millions, working closely with product."
+J0004,Senior Analytics Engineer,CloudHarbor,Seattle,senior,spark;sql;snowflake;dbt;aws,"You will design and ship data eng services used by millions, working closely with product."
+J0005,Data Platform Engineer,OrbitLabs,Bangalore,mid,aws;snowflake;dbt;sql;python,"You will design and ship data eng services used by millions, working closely with product."
+J0006,iOS Engineer,QuietAnalytics,Bangalore,mid,typescript;ios;swift;android;kotlin;react-native,Join a small team building mobile infrastructure from scratch. Strong ownership expected.
+J0007,Junior React Native Developer,QuietWorks,Berlin,junior,android;react-native;ios;kotlin;graphql;typescript,"You will design and ship mobile services used by millions, working closely with product."
+J0008,Junior Applied Scientist,BrightFreight,Berlin,junior,transformers;kubernetes;python;pytorch,"You will design and ship ml services used by millions, working closely with product."
+J0009,Security Engineer,PaperWorks,Remote,mid,python;security;threat-modeling;linux;iam;aws,"You will design and ship security services used by millions, working closely with product."
+J0010,"Senior Software Engineer, Backend",OrbitAnalytics,Toronto,senior,grpc;python;go,We are scaling our backend platform and need someone who cares about reliability and clean code.
+J0011,Senior React Developer,MapleWorks,London,senior,accessibility;webpack;javascript;react;typescript;nextjs,"You will design and ship frontend services used by millions, working closely with product."
+J0012,"Senior Software Engineer, Backend",NimbusSystems,Berlin,senior,go;redis;grpc;docker;java,Join a small team building backend infrastructure from scratch. Strong ownership expected.
+J0013,Applied Scientist,PaperFreight,Remote,mid,llm;python;numpy;machine-learning;deep-learning;kubernetes,We are scaling our ml platform and need someone who cares about reliability and clean code.
+J0014,Junior Machine Learning Engineer,OrbitLabs,Berlin,junior,deep-learning;llm;pytorch;kubernetes;transformers;python,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0015,Staff Android Engineer,BrightWorks,New York,staff,graphql;typescript;ios;swift;react-native;kotlin,"You will design and ship mobile services used by millions, working closely with product."
+J0016,Senior iOS Engineer,AtlasFreight,Remote,senior,kotlin;react-native;typescript;graphql;swift,Join a small team building mobile infrastructure from scratch. Strong ownership expected.
+J0017,Junior ML Engineer,BlueFreight,Toronto,junior,transformers;deep-learning;mlops;kubernetes,We are scaling our ml platform and need someone who cares about reliability and clean code.
+J0018,Cloud Security Engineer,BlueWorks,Seattle,mid,linux;penetration-testing;threat-modeling;security,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0019,"Senior Software Engineer, Web",IronHarbor,Remote,senior,webpack;accessibility;graphql;react;html,"You will design and ship frontend services used by millions, working closely with product."
+J0020,UI Engineer,AtlasSystems,Austin,mid,html;accessibility;webpack;graphql,Help us modernize a legacy frontend stack; you will mentor others and set technical direction.
+J0021,Mobile Engineer,BrightAnalytics,Seattle,mid,android;swift;kotlin;ios,Join a small team building mobile infrastructure from scratch. Strong ownership expected.
+J0022,Junior Mobile Engineer,SilverLabs,Austin,junior,kotlin;typescript;android;react-native,We are scaling our mobile platform and need someone who cares about reliability and clean code.
+J0023,Data Engineer,BrightAnalytics,Remote,mid,spark;sql;aws;python;snowflake,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0024,Senior Security Engineer,OrbitLabs,London,senior,security;aws;threat-modeling;penetration-testing;python,We are scaling our security platform and need someone who cares about reliability and clean code.
+J0025,Security Engineer,BrightSystems,London,mid,linux;penetration-testing;security;iam;threat-modeling,We are scaling our security platform and need someone who cares about reliability and clean code.
+J0026,Machine Learning Engineer,BlueFreight,San Francisco,mid,transformers;llm;mlops;python,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0027,Junior Mobile Engineer,QuietFreight,Austin,junior,typescript;android;react-native;graphql;ios;kotlin,Join a small team building mobile infrastructure from scratch. Strong ownership expected.
+J0028,Senior Backend Engineer,OrbitPay,Remote,senior,go;redis;kafka,We are scaling our backend platform and need someone who cares about reliability and clean code.
+J0029,API Engineer,QuietHarbor,Berlin,mid,redis;microservices;python;java,We are scaling our backend platform and need someone who cares about reliability and clean code.
+J0030,Analytics Engineer,NorthWorks,New York,mid,snowflake;aws;kafka;spark;python;airflow,Help us modernize a legacy data eng stack; you will mentor others and set technical direction.
+J0031,Product Data Scientist,MapleLogic,Toronto,mid,sql;experimentation;tableau;r,Join a small team building data science infrastructure from scratch. Strong ownership expected.
+J0032,Junior Full-Stack Engineer,BlueHarbor,Austin,junior,nodejs;python;aws;graphql;react;docker,Join a small team building fullstack infrastructure from scratch. Strong ownership expected.
+J0033,Senior Backend Engineer,MapleFreight,New York,senior,microservices;redis;python;postgres,Help us modernize a legacy backend stack; you will mentor others and set technical direction.
+J0034,Data Scientist,PaperFoods,Toronto,mid,pandas;machine-learning;tableau;r,We are scaling our data science platform and need someone who cares about reliability and clean code.
+J0035,Junior Machine Learning Engineer,PaperHarbor,Seattle,junior,llm;transformers;kubernetes;mlops,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0036,Senior Applied Scientist,NorthLogic,Austin,senior,kubernetes;transformers;deep-learning;mlops;llm,"You will design and ship ml services used by millions, working closely with product."
+J0037,Staff Cloud Security Engineer,IronHealth,Remote,staff,aws;python;penetration-testing;linux;security;threat-modeling,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0038,Staff Product Data Scientist,OrbitLogic,Remote,staff,pandas;r;tableau;machine-learning;python,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0039,Data Engineer,QuietFreight,Toronto,mid,kafka;sql;airflow,"You will design and ship data eng services used by millions, working closely with product."
+J0040,Junior Data Platform Engineer,IronFoods,Remote,junior,spark;airflow;dbt;python;sql;aws,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0041,Security Engineer,MaplePay,New York,mid,threat-modeling;python;security;iam;aws,Help us modernize a legacy security stack; you will mentor others and set technical direction.
+J0042,Product Data Scientist,MapleFreight,Remote,mid,statistics;pandas;tableau;r,We are scaling our data science platform and need someone who cares about reliability and clean code.
+J0043,Senior Mobile Engineer,PaperPay,Bangalore,senior,swift;kotlin;typescript;graphql;android;react-native,Join a small team building mobile infrastructure from scratch. Strong ownership expected.
+J0044,"Software Engineer, Full Stack",QuietHarbor,Remote,mid,graphql;typescript;nodejs,Help us modernize a legacy fullstack stack; you will mentor others and set technical direction.
+J0045,ML Engineer,NorthAnalytics,Remote,mid,python;numpy;machine-learning;transformers;mlops,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0046,Staff Cloud Engineer,BlueLabs,Bangalore,staff,aws;kubernetes;docker,Help us modernize a legacy devops stack; you will mentor others and set technical direction.
+J0047,React Native Developer,NorthGrid,New York,mid,kotlin;graphql;typescript,"You will design and ship mobile services used by millions, working closely with product."
+J0048,Staff Product Data Scientist,IronSystems,Austin,staff,tableau;machine-learning;python;r;experimentation,"You will design and ship data science services used by millions, working closely with product."
+J0049,Machine Learning Engineer,BlueSystems,London,mid,kubernetes;deep-learning;python;numpy,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0050,"Software Engineer, Web",BlueAnalytics,Toronto,mid,nextjs;css;accessibility;react;javascript;graphql,"You will design and ship frontend services used by millions, working closely with product."
+J0051,ML Engineer,PaperPay,Remote,mid,transformers;pytorch;kubernetes;deep-learning;mlops,"You will design and ship ml services used by millions, working closely with product."
+J0052,"Software Engineer, Full Stack",NorthLabs,Berlin,mid,nodejs;postgres;aws,Join a small team building fullstack infrastructure from scratch. Strong ownership expected.
+J0053,Senior Application Security Engineer,BrightLabs,Berlin,senior,aws;iam;python,"You will design and ship security services used by millions, working closely with product."
+J0054,Staff Cloud Security Engineer,PaperSystems,Remote,staff,python;aws;iam;threat-modeling,We are scaling our security platform and need someone who cares about reliability and clean code.
+J0055,Data Engineer,BlueAnalytics,Bangalore,mid,sql;kafka;dbt;spark;python;aws,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0056,Backend Engineer,QuietLabs,New York,mid,redis;docker;python;grpc;sql,Help us modernize a legacy backend stack; you will mentor others and set technical direction.
+J0057,Senior Site Reliability Engineer,SilverHealth,Seattle,senior,ci-cd;aws;docker;terraform;kubernetes;gcp,Help us modernize a legacy devops stack; you will mentor others and set technical direction.
+J0058,"Software Engineer, Web",CloudLabs,Berlin,mid,javascript;css;accessibility;react;nextjs;graphql,"You will design and ship frontend services used by millions, working closely with product."
+J0059,UI Engineer,IronAnalytics,New York,mid,javascript;css;typescript;accessibility;nextjs;graphql,We are scaling our frontend platform and need someone who cares about reliability and clean code.
+J0060,Applied Scientist,NorthPay,Austin,mid,deep-learning;kubernetes;pytorch;machine-learning,We are scaling our ml platform and need someone who cares about reliability and clean code.
+J0061,Staff iOS Engineer,IronSystems,Berlin,staff,swift;android;kotlin,"You will design and ship mobile services used by millions, working closely with product."
+J0062,UI Engineer,QuietHarbor,New York,mid,accessibility;html;graphql;nextjs,We are scaling our frontend platform and need someone who cares about reliability and clean code.
+J0063,Junior Decision Scientist,IronLabs,Seattle,junior,python;tableau;statistics;pandas,Join a small team building data science infrastructure from scratch. Strong ownership expected.
+J0064,Junior iOS Engineer,OrbitWorks,Remote,junior,graphql;android;react-native,Help us modernize a legacy mobile stack; you will mentor others and set technical direction.
+J0065,Senior Decision Scientist,QuietPay,Berlin,senior,python;statistics;machine-learning;experimentation;tableau;sql,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0066,Frontend Engineer,NimbusRobotics,Toronto,mid,accessibility;javascript;typescript;react;nextjs,We are scaling our frontend platform and need someone who cares about reliability and clean code.
+J0067,Analytics Engineer,BrightHarbor,Austin,mid,spark;sql;dbt;kafka,Help us modernize a legacy data eng stack; you will mentor others and set technical direction.
+J0068,Junior Site Reliability Engineer,BluePay,Seattle,junior,docker;prometheus;go;terraform,Join a small team building devops infrastructure from scratch. Strong ownership expected.
+J0069,Staff AI Engineer,AtlasFoods,Remote,staff,python;kubernetes;llm;machine-learning,We are scaling our ml platform and need someone who cares about reliability and clean code.
+J0070,AI Engineer,QuietLogic,Bangalore,mid,numpy;kubernetes;pytorch;python;llm,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0071,Data Platform Engineer,BrightLabs,San Francisco,mid,aws;snowflake;python,We are scaling our data eng platform and need someone who cares about reliability and clean code.
+J0072,Senior Platform Engineer,IronWorks,Remote,senior,java;python;go;redis;grpc;sql,Join a small team building backend infrastructure from scratch. Strong ownership expected.
+J0073,Junior Product Data Scientist,NimbusGrid,Remote,junior,r;sql;statistics;experimentation;pandas,Join a small team building data science infrastructure from scratch. Strong ownership expected.
+J0074,"Software Engineer, Full Stack",SilverLogic,San Francisco,mid,graphql;postgres;typescript;nodejs;react,"You will design and ship fullstack services used by millions, working closely with product."
+J0075,Senior Cloud Engineer,QuietWorks,New York,senior,go;prometheus;aws;gcp;terraform,"You will design and ship devops services used by millions, working closely with product."
+J0076,Senior Decision Scientist,CloudPay,Remote,senior,python;machine-learning;r;sql;experimentation,We are scaling our data science platform and need someone who cares about reliability and clean code.
+J0077,"Junior Software Engineer, Backend",QuietHealth,London,junior,redis;go;grpc;docker;sql,Help us modernize a legacy backend stack; you will mentor others and set technical direction.
+J0078,Junior iOS Engineer,OrbitGrid,San Francisco,junior,graphql;typescript;ios;android,We are scaling our mobile platform and need someone who cares about reliability and clean code.
+J0079,Senior Security Engineer,QuietWorks,Toronto,senior,penetration-testing;security;iam;linux,"You will design and ship security services used by millions, working closely with product."
+J0080,Junior Applied Scientist,NorthAnalytics,Remote,junior,kubernetes;mlops;numpy;transformers,"You will design and ship ml services used by millions, working closely with product."
+J0081,Senior DevOps Engineer,NorthHealth,Remote,senior,terraform;ci-cd;gcp;prometheus;kubernetes;aws,We are scaling our devops platform and need someone who cares about reliability and clean code.
+J0082,Senior Application Security Engineer,QuietFreight,Remote,senior,aws;iam;penetration-testing;security;threat-modeling,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0083,Senior Data Platform Engineer,IronSystems,Austin,senior,aws;dbt;snowflake;sql;kafka;spark,Help us modernize a legacy data eng stack; you will mentor others and set technical direction.
+J0084,Junior Full-Stack Engineer,MapleHarbor,Berlin,junior,typescript;react;python,"You will design and ship fullstack services used by millions, working closely with product."
+J0085,"Junior Software Engineer, Backend",QuietSystems,New York,junior,postgres;sql;go;kafka;grpc,"You will design and ship backend services used by millions, working closely with product."
+J0086,Junior Product Engineer,IronAnalytics,Remote,junior,python;nodejs;aws;postgres,"You will design and ship fullstack services used by millions, working closely with product."
+J0087,Senior Analytics Engineer,PaperFreight,New York,senior,snowflake;aws;kafka;sql;dbt;python,"You will design and ship data eng services used by millions, working closely with product."
+J0088,Senior Frontend Engineer,BlueHealth,Remote,senior,javascript;graphql;react;html;typescript,Help us modernize a legacy frontend stack; you will mentor others and set technical direction.
+J0089,Product Engineer,MapleGrid,New York,mid,postgres;docker;typescript;react,"You will design and ship fullstack services used by millions, working closely with product."
+J0090,Staff Infrastructure Engineer,CloudGrid,Remote,staff,prometheus;kubernetes;aws,Join a small team building devops infrastructure from scratch. Strong ownership expected.
+J0091,Staff AI Engineer,OrbitGrid,Seattle,staff,kubernetes;python;machine-learning;transformers,We are scaling our ml platform and need someone who cares about reliability and clean code.
+J0092,Senior Product Data Scientist,MapleRobotics,London,senior,machine-learning;pandas;r;sql,Join a small team building data science infrastructure from scratch. Strong ownership expected.
+J0093,Junior Data Engineer,CloudWorks,New York,junior,dbt;airflow;kafka;sql;spark,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0094,DevOps Engineer,BluePay,Bangalore,mid,terraform;go;gcp,Help us modernize a legacy devops stack; you will mentor others and set technical direction.
+J0095,Data Scientist,CloudFreight,Remote,mid,experimentation;r;machine-learning;pandas,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0096,Senior Machine Learning Engineer,CloudSystems,Remote,senior,numpy;mlops;machine-learning,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0097,Senior Product Data Scientist,PaperLabs,San Francisco,senior,r;python;experimentation;pandas;sql;statistics,"You will design and ship data science services used by millions, working closely with product."
+J0098,Applied Scientist,AtlasHealth,San Francisco,mid,numpy;deep-learning;llm,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0099,Product Engineer,CloudHarbor,Remote,mid,graphql;docker;react,"You will design and ship fullstack services used by millions, working closely with product."
+J0100,Junior Data Scientist,NorthFoods,Remote,junior,tableau;experimentation;sql;pandas;r,Join a small team building data science infrastructure from scratch. Strong ownership expected.
+J0101,Senior AI Engineer,SilverSystems,Seattle,senior,llm;mlops;deep-learning;machine-learning,We are scaling our ml platform and need someone who cares about reliability and clean code.
+J0102,Senior DevOps Engineer,OrbitHealth,Toronto,senior,kubernetes;go;aws;terraform;prometheus;ci-cd,Join a small team building devops infrastructure from scratch. Strong ownership expected.
+J0103,"Software Engineer, Backend",PaperHealth,Austin,mid,redis;docker;go,Join a small team building backend infrastructure from scratch. Strong ownership expected.
+J0104,Junior Cloud Security Engineer,QuietGrid,Remote,junior,iam;linux;aws,"You will design and ship security services used by millions, working closely with product."
+J0105,Senior React Developer,PaperWorks,San Francisco,senior,graphql;css;webpack;typescript;accessibility,Help us modernize a legacy frontend stack; you will mentor others and set technical direction.
+J0106,Junior Backend Engineer,BrightFoods,Toronto,junior,microservices;docker;redis;kafka;postgres,We are scaling our backend platform and need someone who cares about reliability and clean code.
+J0107,Senior Platform Engineer,OrbitWorks,Remote,senior,go;sql;microservices;postgres;docker,We are scaling our backend platform and need someone who cares about reliability and clean code.
+J0108,Data Engineer,IronAnalytics,Remote,mid,snowflake;dbt;airflow;python,We are scaling our data eng platform and need someone who cares about reliability and clean code.
+J0109,Staff Cloud Security Engineer,IronWorks,Remote,staff,penetration-testing;iam;python;security;threat-modeling,"You will design and ship security services used by millions, working closely with product."
+J0110,Junior Decision Scientist,AtlasRobotics,San Francisco,junior,pandas;tableau;r,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0111,UI Engineer,BrightAnalytics,San Francisco,mid,javascript;typescript;nextjs;accessibility;react;css,We are scaling our frontend platform and need someone who cares about reliability and clean code.
+J0112,Platform Engineer,PaperLabs,Toronto,mid,docker;python;microservices;redis;kafka;sql,"You will design and ship backend services used by millions, working closely with product."
+J0113,Full-Stack Engineer,BlueFoods,Toronto,mid,typescript;react;graphql;postgres;docker;aws,"You will design and ship fullstack services used by millions, working closely with product."
+J0114,Junior iOS Engineer,IronFoods,Seattle,junior,android;typescript;kotlin;swift,Help us modernize a legacy mobile stack; you will mentor others and set technical direction.
+J0115,Staff Decision Scientist,OrbitRobotics,Remote,staff,python;r;tableau,"You will design and ship data science services used by millions, working closely with product."
+J0116,Staff Full-Stack Engineer,SilverFoods,Seattle,staff,react;nodejs;aws;python;postgres;typescript,Join a small team building fullstack infrastructure from scratch. Strong ownership expected.
+J0117,Senior Site Reliability Engineer,NimbusAnalytics,San Francisco,senior,go;linux;aws;prometheus;kubernetes;ci-cd,Help us modernize a legacy devops stack; you will mentor others and set technical direction.
+J0118,Senior Machine Learning Engineer,IronWorks,Remote,senior,python;llm;machine-learning;mlops;deep-learning,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0119,Senior Application Security Engineer,NimbusHarbor,Austin,senior,aws;linux;security;python;penetration-testing;iam,Help us modernize a legacy security stack; you will mentor others and set technical direction.
+J0120,Senior Product Data Scientist,NorthSystems,Remote,senior,tableau;pandas;experimentation,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0121,Cloud Security Engineer,IronHealth,Remote,mid,penetration-testing;threat-modeling;iam;security,We are scaling our security platform and need someone who cares about reliability and clean code.
+J0122,"Software Engineer, Full Stack",BlueHealth,Remote,mid,graphql;aws;react;nodejs;postgres;docker,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0123,Platform Engineer,NimbusRobotics,Remote,mid,docker;postgres;redis;kafka;java;sql,Join a small team building backend infrastructure from scratch. Strong ownership expected.
+J0124,Junior Frontend Engineer,NimbusFoods,Bangalore,junior,webpack;nextjs;graphql,Help us modernize a legacy frontend stack; you will mentor others and set technical direction.
+J0125,Senior ML Engineer,BlueAnalytics,Austin,senior,machine-learning;numpy;mlops;pytorch;kubernetes;llm,We are scaling our ml platform and need someone who cares about reliability and clean code.
+J0126,"Senior Software Engineer, Backend",SilverHarbor,Remote,senior,redis;sql;microservices,Join a small team building backend infrastructure from scratch. Strong ownership expected.
+J0127,Senior iOS Engineer,SilverLogic,Remote,senior,android;ios;typescript,Help us modernize a legacy mobile stack; you will mentor others and set technical direction.
+J0128,Staff Full-Stack Engineer,NorthRobotics,Seattle,staff,docker;graphql;typescript,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0129,Staff iOS Engineer,OrbitHealth,Bangalore,staff,graphql;swift;typescript;android;kotlin;ios,Join a small team building mobile infrastructure from scratch. Strong ownership expected.
+J0130,Senior Full-Stack Engineer,BlueAnalytics,Austin,senior,docker;aws;typescript;nodejs,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0131,Junior iOS Engineer,IronSystems,London,junior,android;swift;kotlin;typescript;ios;graphql,We are scaling our mobile platform and need someone who cares about reliability and clean code.
+J0132,Staff Applied Scientist,BrightFoods,San Francisco,staff,mlops;transformers;deep-learning,"You will design and ship ml services used by millions, working closely with product."
+J0133,Junior Application Security Engineer,BluePay,Remote,junior,threat-modeling;linux;aws,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0134,Product Engineer,BrightSystems,Bangalore,mid,nodejs;typescript;python;react,Join a small team building fullstack infrastructure from scratch. Strong ownership expected.
+J0135,Senior Applied Scientist,SilverAnalytics,San Francisco,senior,python;pytorch;llm;mlops,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0136,Junior Mobile Engineer,NimbusRobotics,Remote,junior,kotlin;graphql;react-native;ios;swift,"You will design and ship mobile services used by millions, working closely with product."
+J0137,Senior Data Platform Engineer,BrightHarbor,Remote,senior,sql;airflow;aws;dbt;snowflake;python,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0138,Senior Data Scientist,NimbusFoods,London,senior,python;r;machine-learning,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0139,React Developer,NimbusGrid,Remote,mid,javascript;react;webpack,We are scaling our frontend platform and need someone who cares about reliability and clean code.
+J0140,Senior AI Engineer,NimbusRobotics,Toronto,senior,numpy;mlops;pytorch;python,"You will design and ship ml services used by millions, working closely with product."
+J0141,Analytics Engineer,AtlasHarbor,Berlin,mid,kafka;aws;dbt;snowflake,We are scaling our data eng platform and need someone who cares about reliability and clean code.
+J0142,Data Platform Engineer,OrbitHarbor,Austin,mid,sql;airflow;aws;snowflake;spark;kafka,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0143,Junior Backend Engineer,CloudSystems,Remote,junior,docker;redis;python;sql;microservices,"You will design and ship backend services used by millions, working closely with product."
+J0144,Junior Product Engineer,CloudRobotics,Seattle,junior,typescript;postgres;python;graphql;docker,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0145,Cloud Security Engineer,SilverLogic,Remote,mid,linux;iam;threat-modeling;penetration-testing;aws;python,We are scaling our security platform and need someone who cares about reliability and clean code.
+J0146,Junior Data Scientist,SilverWorks,Toronto,junior,pandas;sql;experimentation;machine-learning;r,Join a small team building data science infrastructure from scratch. Strong ownership expected.
+J0147,Product Data Scientist,OrbitHarbor,Berlin,mid,experimentation;python;tableau;sql,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0148,"Software Engineer, Web",NimbusRobotics,Remote,mid,graphql;nextjs;accessibility;javascript,We are scaling our frontend platform and need someone who cares about reliability and clean code.
+J0149,React Native Developer,CloudRobotics,New York,mid,android;swift;typescript;graphql,Join a small team building mobile infrastructure from scratch. Strong ownership expected.
+J0150,UI Engineer,BlueFreight,Toronto,mid,accessibility;html;nextjs;javascript;graphql;webpack,Help us modernize a legacy frontend stack; you will mentor others and set technical direction.
+J0151,Application Security Engineer,SilverRobotics,Remote,mid,python;linux;threat-modeling;penetration-testing,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0152,Junior Platform Engineer,CloudLogic,Toronto,junior,docker;microservices;redis;sql;java,We are scaling our backend platform and need someone who cares about reliability and clean code.
+J0153,"Senior Software Engineer, Web",CloudLogic,Seattle,senior,graphql;nextjs;html,Help us modernize a legacy frontend stack; you will mentor others and set technical direction.
+J0154,Senior Analytics Engineer,AtlasWorks,New York,senior,airflow;aws;python,"You will design and ship data eng services used by millions, working closely with product."
+J0155,Senior Data Engineer,BlueFoods,Toronto,senior,airflow;snowflake;aws;python;spark;kafka,"You will design and ship data eng services used by millions, working closely with product."
+J0156,Junior DevOps Engineer,OrbitHarbor,New York,junior,go;kubernetes;aws,Join a small team building devops infrastructure from scratch. Strong ownership expected.
+J0157,Staff Decision Scientist,AtlasLabs,Remote,staff,pandas;r;experimentation;python,"You will design and ship data science services used by millions, working closely with product."
+J0158,Security Engineer,SilverAnalytics,Remote,mid,linux;python;security;threat-modeling;aws;penetration-testing,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0159,Staff ML Engineer,BlueWorks,Remote,staff,numpy;python;transformers,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0160,Staff Data Scientist,QuietLabs,Bangalore,staff,sql;r;machine-learning;pandas;tableau;experimentation,Join a small team building data science infrastructure from scratch. Strong ownership expected.
+J0161,Staff API Engineer,CloudFoods,Toronto,staff,kafka;sql;grpc;python;java,"You will design and ship backend services used by millions, working closely with product."
+J0162,Senior Data Platform Engineer,BlueHealth,Remote,senior,dbt;aws;airflow;kafka;spark;python,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0163,Applied Scientist,QuietFreight,Remote,mid,kubernetes;numpy;deep-learning;pytorch,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0164,Senior Android Engineer,BrightLabs,Remote,senior,react-native;android;graphql;ios;typescript,"You will design and ship mobile services used by millions, working closely with product."
+J0165,Junior Site Reliability Engineer,QuietHealth,Remote,junior,go;kubernetes;docker;linux,Join a small team building devops infrastructure from scratch. Strong ownership expected.
+J0166,Staff Cloud Security Engineer,CloudAnalytics,Remote,staff,penetration-testing;security;aws;iam;python,We are scaling our security platform and need someone who cares about reliability and clean code.
+J0167,"Staff Software Engineer, Full Stack",MapleFreight,San Francisco,staff,react;nodejs;graphql;aws,Help us modernize a legacy fullstack stack; you will mentor others and set technical direction.
+J0168,Full-Stack Engineer,CloudSystems,Remote,mid,postgres;graphql;aws;react;docker,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0169,Application Security Engineer,OrbitFoods,London,mid,linux;penetration-testing;threat-modeling;python,We are scaling our security platform and need someone who cares about reliability and clean code.
+J0170,Staff API Engineer,MapleLabs,Austin,staff,postgres;go;python,Help us modernize a legacy backend stack; you will mentor others and set technical direction.
+J0171,Machine Learning Engineer,OrbitFreight,Bangalore,mid,llm;mlops;deep-learning,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0172,Full-Stack Engineer,OrbitSystems,Remote,mid,react;graphql;python;nodejs,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0173,Data Platform Engineer,MapleLogic,Remote,mid,dbt;kafka;airflow,Help us modernize a legacy data eng stack; you will mentor others and set technical direction.
+J0174,Senior Cloud Security Engineer,NimbusSystems,Seattle,senior,iam;aws;threat-modeling;penetration-testing,We are scaling our security platform and need someone who cares about reliability and clean code.
+J0175,Senior Infrastructure Engineer,BlueHealth,New York,senior,aws;ci-cd;prometheus;docker,Help us modernize a legacy devops stack; you will mentor others and set technical direction.
+J0176,Product Data Scientist,BrightGrid,Berlin,mid,statistics;r;pandas,"You will design and ship data science services used by millions, working closely with product."
+J0177,Junior React Native Developer,QuietGrid,Toronto,junior,typescript;react-native;ios;swift;graphql,We are scaling our mobile platform and need someone who cares about reliability and clean code.
+J0178,Senior Product Data Scientist,BrightAnalytics,Remote,senior,statistics;machine-learning;python,We are scaling our data science platform and need someone who cares about reliability and clean code.
+J0179,Junior Full-Stack Engineer,AtlasHealth,Remote,junior,graphql;postgres;typescript;nodejs;python,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0180,Staff Infrastructure Engineer,NimbusRobotics,Remote,staff,ci-cd;prometheus;docker;linux,"You will design and ship devops services used by millions, working closely with product."
+J0181,Full-Stack Engineer,NimbusGrid,San Francisco,mid,typescript;react;postgres;graphql;docker;aws,Help us modernize a legacy fullstack stack; you will mentor others and set technical direction.
+J0182,Site Reliability Engineer,CloudRobotics,Toronto,mid,linux;docker;ci-cd;kubernetes;go;aws,"You will design and ship devops services used by millions, working closely with product."
+J0183,Senior Data Scientist,QuietFoods,San Francisco,senior,machine-learning;pandas;r;sql;statistics;experimentation,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0184,Senior Data Engineer,BrightSystems,Remote,senior,kafka;snowflake;spark;python;dbt;aws,"You will design and ship data eng services used by millions, working closely with product."
+J0185,Senior Product Data Scientist,OrbitLabs,New York,senior,r;sql;experimentation;machine-learning,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0186,Senior Cloud Security Engineer,CloudGrid,Remote,senior,iam;threat-modeling;linux,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0187,Senior Data Platform Engineer,NimbusSystems,San Francisco,senior,python;spark;sql,Help us modernize a legacy data eng stack; you will mentor others and set technical direction.
+J0188,Staff Infrastructure Engineer,MapleHealth,Seattle,staff,docker;terraform;linux,"You will design and ship devops services used by millions, working closely with product."
+J0189,Data Platform Engineer,NorthHarbor,Berlin,mid,aws;sql;snowflake;airflow;python,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0190,Junior Mobile Engineer,OrbitFoods,Remote,junior,swift;graphql;android;typescript;react-native;kotlin,Help us modernize a legacy mobile stack; you will mentor others and set technical direction.
+J0191,Senior Data Scientist,BlueLabs,Bangalore,senior,r;python;tableau;statistics;sql,Join a small team building data science infrastructure from scratch. Strong ownership expected.
+J0192,Senior Infrastructure Engineer,AtlasSystems,Berlin,senior,ci-cd;prometheus;terraform;go,We are scaling our devops platform and need someone who cares about reliability and clean code.
+J0193,Platform Engineer,SilverSystems,Berlin,mid,microservices;grpc;docker;postgres;java,"You will design and ship backend services used by millions, working closely with product."
+J0194,"Software Engineer, Full Stack",NorthSystems,San Francisco,mid,typescript;python;nodejs;graphql;docker,Help us modernize a legacy fullstack stack; you will mentor others and set technical direction.
+J0195,Senior Data Platform Engineer,SilverGrid,Berlin,senior,airflow;kafka;sql;aws,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0196,Site Reliability Engineer,BrightSystems,Berlin,mid,linux;ci-cd;go;aws;terraform,"You will design and ship devops services used by millions, working closely with product."
+J0197,Infrastructure Engineer,NorthSystems,Remote,mid,aws;terraform;ci-cd;gcp;linux,"You will design and ship devops services used by millions, working closely with product."
+J0198,Staff Analytics Engineer,AtlasHarbor,London,staff,python;kafka;sql;dbt;airflow,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0199,Backend Engineer,BrightRobotics,Remote,mid,microservices;postgres;redis;kafka;docker;python,"You will design and ship backend services used by millions, working closely with product."
+J0200,"Junior Software Engineer, Full Stack",PaperPay,San Francisco,junior,react;graphql;nodejs;docker;typescript,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0201,Senior Data Engineer,CloudRobotics,Berlin,senior,snowflake;dbt;sql;kafka;airflow;python,We are scaling our data eng platform and need someone who cares about reliability and clean code.
+J0202,UI Engineer,QuietFreight,Seattle,mid,graphql;nextjs;html;accessibility;webpack,We are scaling our frontend platform and need someone who cares about reliability and clean code.
+J0203,"Senior Software Engineer, Backend",IronHarbor,London,senior,sql;microservices;redis;java;docker,Help us modernize a legacy backend stack; you will mentor others and set technical direction.
+J0204,"Staff Software Engineer, Web",IronRobotics,Remote,staff,typescript;react;html;graphql,We are scaling our frontend platform and need someone who cares about reliability and clean code.
+J0205,Senior Analytics Engineer,PaperSystems,Berlin,senior,aws;python;dbt;spark,We are scaling our data eng platform and need someone who cares about reliability and clean code.
+J0206,Senior ML Engineer,SilverSystems,Austin,senior,mlops;deep-learning;python;machine-learning;kubernetes;llm,We are scaling our ml platform and need someone who cares about reliability and clean code.
+J0207,Staff Data Scientist,SilverHarbor,London,staff,pandas;experimentation;sql;r;statistics;python,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0208,Senior Data Engineer,CloudWorks,Bangalore,senior,dbt;snowflake;sql;spark;airflow;kafka,We are scaling our data eng platform and need someone who cares about reliability and clean code.
+J0209,Staff Full-Stack Engineer,BrightLogic,Berlin,staff,nodejs;docker;typescript,Help us modernize a legacy fullstack stack; you will mentor others and set technical direction.
+J0210,Staff DevOps Engineer,BrightGrid,San Francisco,staff,docker;gcp;prometheus,Join a small team building devops infrastructure from scratch. Strong ownership expected.
+J0211,"Junior Software Engineer, Backend",QuietFoods,San Francisco,junior,go;docker;sql;postgres;microservices,Join a small team building backend infrastructure from scratch. Strong ownership expected.
+J0212,Senior UI Engineer,IronLabs,San Francisco,senior,typescript;nextjs;webpack;graphql;react;javascript,"You will design and ship frontend services used by millions, working closely with product."
+J0213,Senior Platform Engineer,SilverGrid,Toronto,senior,sql;grpc;kafka;microservices;docker,Help us modernize a legacy backend stack; you will mentor others and set technical direction.
+J0214,Staff Cloud Engineer,QuietSystems,London,staff,kubernetes;docker;go;prometheus,"You will design and ship devops services used by millions, working closely with product."
+J0215,Staff API Engineer,PaperRobotics,Bangalore,staff,kafka;sql;grpc,"You will design and ship backend services used by millions, working closely with product."
+J0216,Mobile Engineer,NorthFoods,London,mid,kotlin;typescript;android;ios;react-native;swift,Join a small team building mobile infrastructure from scratch. Strong ownership expected.
+J0217,Senior Data Engineer,SilverSystems,Remote,senior,dbt;spark;sql;snowflake;airflow;aws,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0218,Senior Full-Stack Engineer,CloudWorks,Toronto,senior,graphql;postgres;nodejs,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0219,Cloud Security Engineer,PaperFreight,Bangalore,mid,iam;security;aws;python;penetration-testing;linux,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0220,"Software Engineer, Full Stack",QuietHarbor,Remote,mid,graphql;python;nodejs;postgres,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0221,Analytics Engineer,IronRobotics,Remote,mid,aws;sql;snowflake;dbt;python,We are scaling our data eng platform and need someone who cares about reliability and clean code.
+J0222,Staff Decision Scientist,NimbusHealth,Remote,staff,experimentation;statistics;sql;pandas;machine-learning;tableau,"You will design and ship data science services used by millions, working closely with product."
+J0223,Junior React Developer,PaperFreight,Remote,junior,graphql;webpack;html;css;nextjs;react,Help us modernize a legacy frontend stack; you will mentor others and set technical direction.
+J0224,UI Engineer,CloudLogic,London,mid,javascript;react;nextjs;typescript;graphql;css,"You will design and ship frontend services used by millions, working closely with product."
+J0225,Junior iOS Engineer,AtlasFreight,Bangalore,junior,react-native;android;swift;kotlin,Help us modernize a legacy mobile stack; you will mentor others and set technical direction.
+J0226,Senior Infrastructure Engineer,AtlasAnalytics,Seattle,senior,linux;gcp;terraform;go,"You will design and ship devops services used by millions, working closely with product."
+J0227,Senior Product Data Scientist,QuietWorks,London,senior,python;statistics;tableau;sql;pandas;experimentation,"You will design and ship data science services used by millions, working closely with product."
+J0228,Senior Mobile Engineer,BlueGrid,San Francisco,senior,ios;graphql;kotlin;android,"You will design and ship mobile services used by millions, working closely with product."
+J0229,Junior Analytics Engineer,MapleLogic,Bangalore,junior,aws;airflow;spark;kafka,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0230,"Junior Software Engineer, Backend",PaperSystems,Remote,junior,docker;microservices;java,We are scaling our backend platform and need someone who cares about reliability and clean code.
+J0231,Junior Product Engineer,QuietFoods,San Francisco,junior,typescript;postgres;react;docker,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0232,Junior Site Reliability Engineer,NimbusHealth,London,junior,aws;kubernetes;terraform,Join a small team building devops infrastructure from scratch. Strong ownership expected.
+J0233,Senior Application Security Engineer,BrightFoods,Berlin,senior,threat-modeling;iam;penetration-testing;python,We are scaling our security platform and need someone who cares about reliability and clean code.
+J0234,UI Engineer,NorthFoods,San Francisco,mid,javascript;graphql;webpack;nextjs,Join a small team building frontend infrastructure from scratch. Strong ownership expected.
+J0235,Junior Data Engineer,BrightLogic,New York,junior,spark;aws;dbt;airflow;snowflake;kafka,We are scaling our data eng platform and need someone who cares about reliability and clean code.
+J0236,Senior Machine Learning Engineer,BrightHealth,London,senior,python;pytorch;kubernetes;machine-learning;numpy,We are scaling our ml platform and need someone who cares about reliability and clean code.
+J0237,Data Engineer,NimbusPay,New York,mid,spark;kafka;snowflake;dbt;sql,Help us modernize a legacy data eng stack; you will mentor others and set technical direction.
+J0238,Full-Stack Engineer,SilverHarbor,Remote,mid,typescript;nodejs;graphql;docker;aws,Help us modernize a legacy fullstack stack; you will mentor others and set technical direction.
+J0239,Staff UI Engineer,PaperSystems,New York,staff,javascript;accessibility;webpack,Join a small team building frontend infrastructure from scratch. Strong ownership expected.
+J0240,Decision Scientist,AtlasGrid,Austin,mid,experimentation;pandas;r;sql,Join a small team building data science infrastructure from scratch. Strong ownership expected.
+J0241,Senior AI Engineer,NimbusGrid,Toronto,senior,pytorch;machine-learning;kubernetes;numpy,"You will design and ship ml services used by millions, working closely with product."
+J0242,Machine Learning Engineer,QuietRobotics,New York,mid,deep-learning;pytorch;transformers,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0243,Senior Android Engineer,BrightFreight,Remote,senior,swift;ios;android;react-native,Join a small team building mobile infrastructure from scratch. Strong ownership expected.
+J0244,Full-Stack Engineer,PaperGrid,Bangalore,mid,graphql;docker;react;aws,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0245,Senior API Engineer,BlueFreight,Remote,senior,go;grpc;java;kafka;postgres;sql,Help us modernize a legacy backend stack; you will mentor others and set technical direction.
+J0246,Cloud Security Engineer,PaperGrid,Remote,mid,security;aws;penetration-testing,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0247,API Engineer,BlueAnalytics,Toronto,mid,grpc;kafka;sql;python;go;java,Help us modernize a legacy backend stack; you will mentor others and set technical direction.
+J0248,Senior DevOps Engineer,IronHealth,Bangalore,senior,aws;linux;go;terraform;kubernetes;gcp,"You will design and ship devops services used by millions, working closely with product."
+J0249,Senior Application Security Engineer,IronHealth,Seattle,senior,penetration-testing;iam;security,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0250,Site Reliability Engineer,NorthSystems,San Francisco,mid,gcp;docker;prometheus;terraform;ci-cd,Help us modernize a legacy devops stack; you will mentor others and set technical direction.
+J0251,Senior Analytics Engineer,IronHealth,Bangalore,senior,airflow;python;aws;dbt;sql;kafka,We are scaling our data eng platform and need someone who cares about reliability and clean code.
+J0252,Staff DevOps Engineer,OrbitLabs,San Francisco,staff,ci-cd;gcp;aws,Help us modernize a legacy devops stack; you will mentor others and set technical direction.
+J0253,"Senior Software Engineer, Full Stack",NimbusGrid,Remote,senior,react;nodejs;postgres;typescript;docker;python,"You will design and ship fullstack services used by millions, working closely with product."
+J0254,Junior Application Security Engineer,BrightRobotics,London,junior,iam;security;python;linux;aws;penetration-testing,Help us modernize a legacy security stack; you will mentor others and set technical direction.
+J0255,Senior Application Security Engineer,BlueRobotics,Remote,senior,penetration-testing;aws;linux,We are scaling our security platform and need someone who cares about reliability and clean code.
+J0256,Product Data Scientist,SilverPay,Berlin,mid,pandas;experimentation;statistics;r;tableau;python,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0257,React Native Developer,NorthAnalytics,Bangalore,mid,typescript;kotlin;ios;swift;android;graphql,Help us modernize a legacy mobile stack; you will mentor others and set technical direction.
+J0258,Senior Cloud Security Engineer,NimbusAnalytics,Remote,senior,aws;python;security,We are scaling our security platform and need someone who cares about reliability and clean code.
+J0259,Staff ML Engineer,MapleFoods,Remote,staff,mlops;pytorch;machine-learning,"You will design and ship ml services used by millions, working closely with product."
+J0260,Data Engineer,QuietHealth,London,mid,kafka;airflow;spark;aws;dbt;python,"You will design and ship data eng services used by millions, working closely with product."
+J0261,Senior Machine Learning Engineer,MapleFoods,London,senior,machine-learning;kubernetes;pytorch;llm;mlops,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0262,Senior DevOps Engineer,SilverHarbor,Berlin,senior,terraform;go;ci-cd;gcp;linux,"You will design and ship devops services used by millions, working closely with product."
+J0263,Full-Stack Engineer,AtlasLogic,San Francisco,mid,docker;python;aws,"You will design and ship fullstack services used by millions, working closely with product."
+J0264,Staff Data Engineer,BrightHarbor,San Francisco,staff,dbt;snowflake;spark;airflow,We are scaling our data eng platform and need someone who cares about reliability and clean code.
+J0265,Senior Data Scientist,OrbitHarbor,Toronto,senior,tableau;pandas;experimentation,We are scaling our data science platform and need someone who cares about reliability and clean code.
+J0266,Junior Data Scientist,CloudWorks,Austin,junior,statistics;pandas;tableau;experimentation;machine-learning;python,We are scaling our data science platform and need someone who cares about reliability and clean code.
+J0267,Junior Cloud Security Engineer,IronFreight,Remote,junior,threat-modeling;iam;penetration-testing;aws,"You will design and ship security services used by millions, working closely with product."
+J0268,Applied Scientist,NorthHarbor,Berlin,mid,kubernetes;llm;numpy;pytorch;transformers,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0269,Senior Platform Engineer,NorthHealth,Bangalore,senior,go;grpc;docker;kafka;microservices;java,We are scaling our backend platform and need someone who cares about reliability and clean code.
+J0270,"Senior Software Engineer, Full Stack",IronGrid,Austin,senior,aws;typescript;nodejs;graphql;react,Help us modernize a legacy fullstack stack; you will mentor others and set technical direction.
+J0271,Senior Full-Stack Engineer,BlueLabs,Toronto,senior,nodejs;typescript;react;graphql;aws;docker,Help us modernize a legacy fullstack stack; you will mentor others and set technical direction.
+J0272,Staff Security Engineer,QuietSystems,Austin,staff,aws;linux;iam;python;penetration-testing,We are scaling our security platform and need someone who cares about reliability and clean code.
+J0273,Staff Product Engineer,BrightPay,San Francisco,staff,docker;python;aws;postgres;react;nodejs,Join a small team building fullstack infrastructure from scratch. Strong ownership expected.
+J0274,Senior Android Engineer,QuietHarbor,Remote,senior,android;react-native;graphql,Help us modernize a legacy mobile stack; you will mentor others and set technical direction.
+J0275,Senior AI Engineer,BluePay,San Francisco,senior,deep-learning;pytorch;numpy,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0276,Site Reliability Engineer,BrightGrid,New York,mid,ci-cd;kubernetes;docker;gcp,Join a small team building devops infrastructure from scratch. Strong ownership expected.
+J0277,Senior Application Security Engineer,CloudFoods,London,senior,security;threat-modeling;iam;linux;aws;python,"You will design and ship security services used by millions, working closely with product."
+J0278,"Senior Software Engineer, Full Stack",AtlasHealth,New York,senior,postgres;react;graphql;typescript;docker;aws,"You will design and ship fullstack services used by millions, working closely with product."
+J0279,"Junior Software Engineer, Web",BlueLabs,Berlin,junior,html;webpack;graphql;javascript;typescript,"You will design and ship frontend services used by millions, working closely with product."
+J0280,DevOps Engineer,BrightRobotics,Toronto,mid,docker;terraform;kubernetes;prometheus;linux;ci-cd,We are scaling our devops platform and need someone who cares about reliability and clean code.
+J0281,Senior Decision Scientist,SilverAnalytics,Bangalore,senior,python;statistics;pandas;r;sql,Join a small team building data science infrastructure from scratch. Strong ownership expected.
+J0282,Staff Data Engineer,SilverPay,New York,staff,sql;python;spark;airflow;aws,We are scaling our data eng platform and need someone who cares about reliability and clean code.
+J0283,Junior React Native Developer,AtlasFreight,Remote,junior,typescript;graphql;react-native,"You will design and ship mobile services used by millions, working closely with product."
+J0284,Senior Platform Engineer,QuietHealth,London,senior,go;java;microservices;redis;grpc;docker,We are scaling our backend platform and need someone who cares about reliability and clean code.
+J0285,Senior Full-Stack Engineer,AtlasHarbor,Remote,senior,aws;nodejs;react,"You will design and ship fullstack services used by millions, working closely with product."
+J0286,Senior React Developer,MapleLabs,Seattle,senior,accessibility;javascript;react;webpack;nextjs,Help us modernize a legacy frontend stack; you will mentor others and set technical direction.
+J0287,"Software Engineer, Backend",NorthLabs,San Francisco,mid,go;postgres;grpc;microservices,Join a small team building backend infrastructure from scratch. Strong ownership expected.
+J0288,Senior Product Data Scientist,IronFoods,San Francisco,senior,python;sql;pandas;r,"You will design and ship data science services used by millions, working closely with product."
+J0289,UI Engineer,SilverHealth,Remote,mid,javascript;nextjs;webpack;html;typescript,Join a small team building frontend infrastructure from scratch. Strong ownership expected.
+J0290,Staff ML Engineer,QuietPay,Remote,staff,transformers;mlops;numpy;python,We are scaling our ml platform and need someone who cares about reliability and clean code.
+J0291,Analytics Engineer,AtlasFreight,Remote,mid,aws;dbt;python,Help us modernize a legacy data eng stack; you will mentor others and set technical direction.
+J0292,AI Engineer,PaperSystems,Remote,mid,pytorch;deep-learning;python,We are scaling our ml platform and need someone who cares about reliability and clean code.
+J0293,ML Engineer,AtlasHealth,Austin,mid,mlops;pytorch;python;deep-learning,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0294,Staff Mobile Engineer,OrbitHealth,Remote,staff,graphql;typescript;kotlin;swift;react-native;ios,"You will design and ship mobile services used by millions, working closely with product."
+J0295,Senior API Engineer,BrightPay,Seattle,senior,microservices;python;postgres,We are scaling our backend platform and need someone who cares about reliability and clean code.
+J0296,Senior Product Engineer,PaperWorks,San Francisco,senior,docker;graphql;react,Join a small team building fullstack infrastructure from scratch. Strong ownership expected.
+J0297,Staff Applied Scientist,AtlasFreight,Remote,staff,python;machine-learning;kubernetes;numpy;deep-learning;pytorch,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0298,Machine Learning Engineer,CloudWorks,Berlin,mid,deep-learning;transformers;mlops;kubernetes;machine-learning;pytorch,We are scaling our ml platform and need someone who cares about reliability and clean code.
+J0299,Senior Data Platform Engineer,AtlasFreight,Bangalore,senior,sql;spark;snowflake;airflow,Help us modernize a legacy data eng stack; you will mentor others and set technical direction.
+J0300,"Software Engineer, Web",QuietPay,San Francisco,mid,javascript;webpack;html;typescript;graphql;accessibility,Join a small team building frontend infrastructure from scratch. Strong ownership expected.
+J0301,Senior Machine Learning Engineer,IronWorks,London,senior,mlops;pytorch;python;deep-learning;kubernetes,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0302,Senior Decision Scientist,AtlasSystems,Berlin,senior,r;sql;pandas,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0303,Senior Decision Scientist,SilverHarbor,Austin,senior,machine-learning;experimentation;statistics;python;tableau;r,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0304,"Software Engineer, Full Stack",QuietHealth,Seattle,mid,postgres;docker;react;typescript;aws,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0305,Junior Data Platform Engineer,CloudFoods,Toronto,junior,dbt;airflow;sql;kafka,"You will design and ship data eng services used by millions, working closely with product."
+J0306,Senior Data Platform Engineer,OrbitWorks,San Francisco,senior,kafka;aws;dbt;airflow;spark,Help us modernize a legacy data eng stack; you will mentor others and set technical direction.
+J0307,ML Engineer,BlueRobotics,San Francisco,mid,transformers;machine-learning;mlops;python;kubernetes,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0308,Senior UI Engineer,MapleSystems,Remote,senior,typescript;css;react;webpack,"You will design and ship frontend services used by millions, working closely with product."
+J0309,Mobile Engineer,BrightAnalytics,New York,mid,ios;graphql;android;react-native;kotlin,"You will design and ship mobile services used by millions, working closely with product."
+J0310,Application Security Engineer,IronFreight,Toronto,mid,linux;threat-modeling;security;penetration-testing,"You will design and ship security services used by millions, working closely with product."
+J0311,Junior iOS Engineer,OrbitLogic,Austin,junior,kotlin;typescript;android;react-native,Help us modernize a legacy mobile stack; you will mentor others and set technical direction.
+J0312,Junior ML Engineer,MapleHarbor,San Francisco,junior,deep-learning;transformers;numpy;kubernetes;mlops;machine-learning,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0313,Senior Android Engineer,PaperHealth,Remote,senior,kotlin;ios;typescript;graphql,We are scaling our mobile platform and need someone who cares about reliability and clean code.
+J0314,Junior Decision Scientist,QuietLogic,Remote,junior,sql;statistics;python;tableau;r,"You will design and ship data science services used by millions, working closely with product."
+J0315,Senior Security Engineer,NimbusPay,Remote,senior,iam;threat-modeling;python;aws;security,Help us modernize a legacy security stack; you will mentor others and set technical direction.
+J0316,Cloud Security Engineer,BlueLabs,Berlin,mid,threat-modeling;python;iam;aws;linux,Help us modernize a legacy security stack; you will mentor others and set technical direction.
+J0317,React Developer,AtlasLabs,Berlin,mid,html;typescript;graphql,Join a small team building frontend infrastructure from scratch. Strong ownership expected.
+J0318,Junior Platform Engineer,BrightSystems,Remote,junior,sql;go;docker;java,Join a small team building backend infrastructure from scratch. Strong ownership expected.
+J0319,Data Platform Engineer,MaplePay,Remote,mid,aws;snowflake;sql;kafka,Help us modernize a legacy data eng stack; you will mentor others and set technical direction.
+J0320,Senior Data Scientist,BlueAnalytics,Berlin,senior,pandas;machine-learning;sql;tableau;r;python,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0321,Data Engineer,IronRobotics,Berlin,mid,dbt;kafka;aws;sql;snowflake,"You will design and ship data eng services used by millions, working closely with product."
+J0322,Staff Data Scientist,BlueFoods,Remote,staff,machine-learning;experimentation;statistics;pandas;tableau,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0323,Senior AI Engineer,CloudAnalytics,Berlin,senior,machine-learning;kubernetes;mlops,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0324,API Engineer,PaperLogic,Bangalore,mid,grpc;java;python;kafka,Join a small team building backend infrastructure from scratch. Strong ownership expected.
+J0325,Junior Frontend Engineer,QuietLogic,Bangalore,junior,react;webpack;typescript;javascript;accessibility,Help us modernize a legacy frontend stack; you will mentor others and set technical direction.
+J0326,Cloud Engineer,PaperPay,New York,mid,linux;gcp;ci-cd;aws;prometheus;kubernetes,"You will design and ship devops services used by millions, working closely with product."
+J0327,AI Engineer,NorthWorks,Seattle,mid,pytorch;python;deep-learning;transformers;llm,We are scaling our ml platform and need someone who cares about reliability and clean code.
+J0328,"Software Engineer, Backend",PaperGrid,Berlin,mid,java;kafka;go;postgres;microservices;docker,"You will design and ship backend services used by millions, working closely with product."
+J0329,Staff Infrastructure Engineer,BlueHarbor,New York,staff,aws;kubernetes;linux;go,Join a small team building devops infrastructure from scratch. Strong ownership expected.
+J0330,AI Engineer,BrightRobotics,San Francisco,mid,kubernetes;deep-learning;pytorch;mlops,We are scaling our ml platform and need someone who cares about reliability and clean code.
+J0331,Applied Scientist,QuietGrid,Austin,mid,python;pytorch;mlops;kubernetes;machine-learning;numpy,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0332,Staff Machine Learning Engineer,PaperHarbor,Toronto,staff,numpy;deep-learning;machine-learning,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0333,Junior Site Reliability Engineer,CloudHealth,Austin,junior,aws;docker;go;gcp;ci-cd;terraform,Help us modernize a legacy devops stack; you will mentor others and set technical direction.
+J0334,AI Engineer,PaperLogic,Remote,mid,deep-learning;llm;python;transformers,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0335,Security Engineer,CloudLabs,Toronto,mid,linux;penetration-testing;iam;security,We are scaling our security platform and need someone who cares about reliability and clean code.
+J0336,Senior Cloud Engineer,NimbusAnalytics,Toronto,senior,gcp;kubernetes;ci-cd;linux;docker;aws,Join a small team building devops infrastructure from scratch. Strong ownership expected.
+J0337,Staff API Engineer,BrightGrid,Austin,staff,grpc;kafka;docker;redis,Help us modernize a legacy backend stack; you will mentor others and set technical direction.
+J0338,Staff Product Engineer,AtlasHarbor,London,staff,graphql;aws;postgres,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0339,Senior Data Engineer,SilverFoods,Toronto,senior,spark;airflow;python;dbt;kafka;sql,"You will design and ship data eng services used by millions, working closely with product."
+J0340,Junior Android Engineer,QuietHarbor,Remote,junior,swift;graphql;kotlin;react-native;typescript;ios,Help us modernize a legacy mobile stack; you will mentor others and set technical direction.
+J0341,Staff React Developer,MaplePay,Remote,staff,javascript;graphql;accessibility,Help us modernize a legacy frontend stack; you will mentor others and set technical direction.
+J0342,Junior Decision Scientist,MapleFoods,Remote,junior,statistics;python;tableau,Join a small team building data science infrastructure from scratch. Strong ownership expected.
+J0343,Product Engineer,QuietLogic,London,mid,postgres;nodejs;react;docker;aws,"You will design and ship fullstack services used by millions, working closely with product."
+J0344,Senior Product Engineer,AtlasRobotics,San Francisco,senior,docker;python;aws,"You will design and ship fullstack services used by millions, working closely with product."
+J0345,Senior Data Engineer,MaplePay,Remote,senior,sql;python;snowflake;kafka,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0346,Staff Application Security Engineer,NimbusRobotics,Berlin,staff,python;iam;penetration-testing;threat-modeling;aws,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0347,Staff Decision Scientist,SilverWorks,London,staff,python;experimentation;machine-learning;statistics,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0348,Staff DevOps Engineer,NimbusPay,Remote,staff,kubernetes;terraform;go;ci-cd;gcp;docker,Help us modernize a legacy devops stack; you will mentor others and set technical direction.
+J0349,Junior Data Platform Engineer,AtlasGrid,Remote,junior,snowflake;spark;sql;airflow;aws;python,Help us modernize a legacy data eng stack; you will mentor others and set technical direction.
+J0350,Data Scientist,OrbitAnalytics,Remote,mid,tableau;machine-learning;r;pandas;python,"You will design and ship data science services used by millions, working closely with product."
+J0351,Full-Stack Engineer,BlueSystems,Remote,mid,postgres;nodejs;python;react;docker;typescript,Help us modernize a legacy fullstack stack; you will mentor others and set technical direction.
+J0352,Senior UI Engineer,BrightWorks,London,senior,javascript;webpack;nextjs;react;typescript,Join a small team building frontend infrastructure from scratch. Strong ownership expected.
+J0353,Decision Scientist,CloudGrid,New York,mid,pandas;sql;experimentation,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0354,Senior Android Engineer,IronWorks,Bangalore,senior,typescript;android;kotlin,"You will design and ship mobile services used by millions, working closely with product."
+J0355,Staff Full-Stack Engineer,SilverLabs,Berlin,staff,docker;postgres;nodejs;python;graphql;react,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0356,Product Engineer,QuietLogic,San Francisco,mid,graphql;postgres;python;docker;typescript,"You will design and ship fullstack services used by millions, working closely with product."
+J0357,Senior Analytics Engineer,IronFreight,Austin,senior,aws;kafka;spark;snowflake;python,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0358,Junior Infrastructure Engineer,NorthSystems,New York,junior,docker;terraform;prometheus,"You will design and ship devops services used by millions, working closely with product."
+J0359,"Software Engineer, Backend",QuietLabs,Remote,mid,docker;sql;java;python;redis,Join a small team building backend infrastructure from scratch. Strong ownership expected.
+J0360,Staff Cloud Security Engineer,IronGrid,Remote,staff,python;iam;security;linux;aws;penetration-testing,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0361,Staff API Engineer,AtlasWorks,Remote,staff,kafka;sql;docker,We are scaling our backend platform and need someone who cares about reliability and clean code.
+J0362,Junior Cloud Security Engineer,NimbusRobotics,Remote,junior,penetration-testing;threat-modeling;security;linux,"You will design and ship security services used by millions, working closely with product."
+J0363,Senior Security Engineer,QuietHealth,Remote,senior,penetration-testing;python;threat-modeling,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0364,Senior Android Engineer,NorthAnalytics,Seattle,senior,typescript;swift;android;kotlin,"You will design and ship mobile services used by millions, working closely with product."
+J0365,Senior Analytics Engineer,CloudHealth,Remote,senior,snowflake;sql;aws;dbt;spark;airflow,"You will design and ship data eng services used by millions, working closely with product."
+J0366,Senior Full-Stack Engineer,NorthGrid,Berlin,senior,typescript;aws;graphql;docker;react;python,Join a small team building fullstack infrastructure from scratch. Strong ownership expected.
+J0367,AI Engineer,NorthGrid,Remote,mid,pytorch;deep-learning;numpy;python;kubernetes;mlops,We are scaling our ml platform and need someone who cares about reliability and clean code.
+J0368,Senior Data Scientist,NorthHarbor,Remote,senior,pandas;python;r;machine-learning;experimentation,Join a small team building data science infrastructure from scratch. Strong ownership expected.
+J0369,iOS Engineer,NimbusLogic,London,mid,typescript;android;react-native,Join a small team building mobile infrastructure from scratch. Strong ownership expected.
+J0370,"Senior Software Engineer, Full Stack",NorthLabs,Remote,senior,nodejs;python;graphql,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0371,Data Scientist,NorthGrid,San Francisco,mid,tableau;machine-learning;statistics;sql;pandas,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0372,Senior Full-Stack Engineer,SilverLabs,Remote,senior,typescript;react;postgres;aws;docker,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0373,Cloud Security Engineer,IronFoods,Austin,mid,python;iam;aws;penetration-testing,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0374,"Junior Software Engineer, Full Stack",AtlasGrid,Austin,junior,python;react;graphql;postgres;nodejs,Help us modernize a legacy fullstack stack; you will mentor others and set technical direction.
+J0375,Senior API Engineer,MapleFoods,New York,senior,grpc;postgres;microservices;kafka;java;docker,Join a small team building backend infrastructure from scratch. Strong ownership expected.
+J0376,Senior Data Scientist,CloudRobotics,Toronto,senior,experimentation;r;python,We are scaling our data science platform and need someone who cares about reliability and clean code.
+J0377,Analytics Engineer,BlueFreight,Remote,mid,aws;sql;airflow;spark,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0378,Junior Site Reliability Engineer,SilverHarbor,Remote,junior,aws;gcp;ci-cd;prometheus,Join a small team building devops infrastructure from scratch. Strong ownership expected.
+J0379,Junior Machine Learning Engineer,CloudPay,London,junior,kubernetes;pytorch;python;machine-learning;deep-learning,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0380,Junior Data Platform Engineer,OrbitRobotics,Remote,junior,kafka;spark;aws;sql;python,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0381,AI Engineer,NorthSystems,New York,mid,pytorch;python;transformers;machine-learning;mlops,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0382,Infrastructure Engineer,PaperFreight,London,mid,docker;linux;go;terraform;gcp;kubernetes,Help us modernize a legacy devops stack; you will mentor others and set technical direction.
+J0383,DevOps Engineer,IronLogic,Bangalore,mid,ci-cd;prometheus;terraform;kubernetes,Join a small team building devops infrastructure from scratch. Strong ownership expected.
+J0384,UI Engineer,MapleWorks,Berlin,mid,graphql;webpack;html,"You will design and ship frontend services used by millions, working closely with product."
+J0385,Analytics Engineer,NorthRobotics,London,mid,dbt;aws;airflow;kafka,We are scaling our data eng platform and need someone who cares about reliability and clean code.
+J0386,Senior Security Engineer,SilverSystems,Remote,senior,aws;iam;security;threat-modeling,Help us modernize a legacy security stack; you will mentor others and set technical direction.
+J0387,Analytics Engineer,MapleHarbor,Remote,mid,airflow;python;kafka;dbt,"You will design and ship data eng services used by millions, working closely with product."
+J0388,Senior Data Engineer,OrbitWorks,Seattle,senior,aws;snowflake;dbt,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0389,Senior Product Engineer,MapleRobotics,Remote,senior,graphql;nodejs;python;docker,"You will design and ship fullstack services used by millions, working closely with product."
+J0390,Senior AI Engineer,PaperGrid,Berlin,senior,numpy;llm;transformers;pytorch,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0391,"Junior Software Engineer, Web",AtlasHarbor,New York,junior,webpack;javascript;accessibility,"You will design and ship frontend services used by millions, working closely with product."
+J0392,Senior Frontend Engineer,BrightHealth,Berlin,senior,webpack;css;graphql;typescript;nextjs;javascript,We are scaling our frontend platform and need someone who cares about reliability and clean code.
+J0393,"Senior Software Engineer, Full Stack",BlueHarbor,London,senior,python;graphql;react;typescript;postgres,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0394,Security Engineer,QuietAnalytics,Bangalore,mid,python;iam;linux;threat-modeling,We are scaling our security platform and need someone who cares about reliability and clean code.
+J0395,Junior AI Engineer,AtlasHealth,Berlin,junior,mlops;python;pytorch;numpy;kubernetes,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0396,Data Engineer,OrbitFreight,Austin,mid,airflow;snowflake;spark;dbt;kafka;python,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0397,UI Engineer,CloudHarbor,Austin,mid,typescript;accessibility;javascript;css;html,We are scaling our frontend platform and need someone who cares about reliability and clean code.
+J0398,Senior Application Security Engineer,CloudFoods,Toronto,senior,iam;penetration-testing;aws;security,Help us modernize a legacy security stack; you will mentor others and set technical direction.
+J0399,Junior DevOps Engineer,BrightFreight,Seattle,junior,linux;docker;gcp;ci-cd,Join a small team building devops infrastructure from scratch. Strong ownership expected.
+J0400,AI Engineer,QuietAnalytics,New York,mid,pytorch;python;mlops;kubernetes;deep-learning;numpy,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0401,Staff Frontend Engineer,NimbusHarbor,New York,staff,html;javascript;accessibility;webpack,Join a small team building frontend infrastructure from scratch. Strong ownership expected.
+J0402,Senior Product Data Scientist,QuietFreight,Austin,senior,r;sql;statistics;python;machine-learning,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0403,Junior API Engineer,BlueHealth,Austin,junior,microservices;docker;python,Help us modernize a legacy backend stack; you will mentor others and set technical direction.
+J0404,Cloud Engineer,CloudSystems,Remote,mid,terraform;ci-cd;linux;docker;go;prometheus,"You will design and ship devops services used by millions, working closely with product."
+J0405,Staff Applied Scientist,OrbitLogic,San Francisco,staff,pytorch;llm;deep-learning,Join a small team building ml infrastructure from scratch. Strong ownership expected.
+J0406,Staff Product Engineer,PaperFreight,Remote,staff,postgres;typescript;graphql;docker;react;nodejs,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0407,"Junior Software Engineer, Web",NorthLabs,Remote,junior,html;react;graphql,"You will design and ship frontend services used by millions, working closely with product."
+J0408,Senior Application Security Engineer,NorthPay,Bangalore,senior,security;linux;python,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0409,Senior Android Engineer,BrightLogic,London,senior,android;react-native;typescript;ios;swift;graphql,Help us modernize a legacy mobile stack; you will mentor others and set technical direction.
+J0410,Senior Full-Stack Engineer,CloudLabs,Remote,senior,aws;typescript;nodejs;docker,"You will design and ship fullstack services used by millions, working closely with product."
+J0411,Staff Product Data Scientist,SilverWorks,San Francisco,staff,sql;python;tableau;pandas;statistics;experimentation,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0412,Senior UI Engineer,NimbusSystems,Bangalore,senior,javascript;html;graphql,We are scaling our frontend platform and need someone who cares about reliability and clean code.
+J0413,Site Reliability Engineer,NimbusFreight,Remote,mid,terraform;gcp;docker,We are scaling our devops platform and need someone who cares about reliability and clean code.
+J0414,Junior Cloud Engineer,SilverSystems,Remote,junior,linux;go;ci-cd;aws;prometheus;kubernetes,We are scaling our devops platform and need someone who cares about reliability and clean code.
+J0415,Application Security Engineer,PaperAnalytics,Austin,mid,aws;penetration-testing;python;threat-modeling;linux,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0416,Senior Product Engineer,MapleRobotics,Remote,senior,typescript;nodejs;graphql,Join a small team building fullstack infrastructure from scratch. Strong ownership expected.
+J0417,Frontend Engineer,QuietPay,Toronto,mid,javascript;accessibility;nextjs,Help us modernize a legacy frontend stack; you will mentor others and set technical direction.
+J0418,Senior Security Engineer,AtlasHealth,Toronto,senior,python;iam;linux;threat-modeling;aws,Help us modernize a legacy security stack; you will mentor others and set technical direction.
+J0419,Staff Security Engineer,AtlasFoods,Berlin,staff,threat-modeling;aws;python;linux;penetration-testing,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0420,Application Security Engineer,IronAnalytics,Austin,mid,threat-modeling;security;linux;penetration-testing;iam,"You will design and ship security services used by millions, working closely with product."
+J0421,Staff Backend Engineer,NorthSystems,Toronto,staff,kafka;microservices;python;postgres,Help us modernize a legacy backend stack; you will mentor others and set technical direction.
+J0422,Machine Learning Engineer,OrbitFreight,New York,mid,python;llm;transformers;kubernetes,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0423,"Staff Software Engineer, Full Stack",CloudSystems,Berlin,staff,python;nodejs;postgres;typescript;docker;react,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0424,Cloud Security Engineer,IronPay,London,mid,security;aws;iam,Help us modernize a legacy security stack; you will mentor others and set technical direction.
+J0425,Staff Data Engineer,PaperFoods,Remote,staff,spark;aws;kafka;python,We are scaling our data eng platform and need someone who cares about reliability and clean code.
+J0426,iOS Engineer,NorthLogic,Remote,mid,typescript;kotlin;swift,"You will design and ship mobile services used by millions, working closely with product."
+J0427,DevOps Engineer,NimbusPay,Remote,mid,prometheus;docker;gcp,Join a small team building devops infrastructure from scratch. Strong ownership expected.
+J0428,Site Reliability Engineer,QuietHealth,Toronto,mid,linux;kubernetes;go,"You will design and ship devops services used by millions, working closely with product."
+J0429,Senior Data Platform Engineer,AtlasPay,Bangalore,senior,kafka;sql;dbt;airflow;aws;snowflake,"You will design and ship data eng services used by millions, working closely with product."
+J0430,Frontend Engineer,NimbusPay,London,mid,webpack;react;accessibility;nextjs;html;css,We are scaling our frontend platform and need someone who cares about reliability and clean code.
+J0431,Senior Data Platform Engineer,CloudRobotics,Austin,senior,spark;airflow;kafka;snowflake;sql;aws,"You will design and ship data eng services used by millions, working closely with product."
+J0432,Senior Product Engineer,MapleFreight,Remote,senior,python;graphql;docker;react;nodejs;postgres,"You will design and ship fullstack services used by millions, working closely with product."
+J0433,"Senior Software Engineer, Full Stack",NimbusWorks,Berlin,senior,aws;docker;typescript;python,"You will design and ship fullstack services used by millions, working closely with product."
+J0434,Staff Infrastructure Engineer,BlueGrid,London,staff,ci-cd;aws;prometheus;go,We are scaling our devops platform and need someone who cares about reliability and clean code.
+J0435,Analytics Engineer,AtlasWorks,New York,mid,python;spark;airflow;snowflake,Help us modernize a legacy data eng stack; you will mentor others and set technical direction.
+J0436,"Junior Software Engineer, Backend",BrightHealth,Berlin,junior,go;java;microservices;grpc;redis,Help us modernize a legacy backend stack; you will mentor others and set technical direction.
+J0437,Android Engineer,MapleFreight,Seattle,mid,react-native;graphql;kotlin;typescript;ios,"You will design and ship mobile services used by millions, working closely with product."
+J0438,Senior Product Data Scientist,NorthLabs,Seattle,senior,machine-learning;python;r;statistics;pandas,We are scaling our data science platform and need someone who cares about reliability and clean code.
+J0439,Junior AI Engineer,OrbitHarbor,Remote,junior,pytorch;mlops;python,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0440,Cloud Engineer,NorthAnalytics,Seattle,mid,prometheus;linux;gcp;docker,Help us modernize a legacy devops stack; you will mentor others and set technical direction.
+J0441,Machine Learning Engineer,PaperLabs,New York,mid,transformers;deep-learning;mlops;llm;numpy;machine-learning,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0442,Product Data Scientist,SilverPay,Bangalore,mid,statistics;experimentation;pandas;sql,"You will design and ship data science services used by millions, working closely with product."
+J0443,Staff React Developer,PaperAnalytics,Remote,staff,html;graphql;webpack;typescript,Help us modernize a legacy frontend stack; you will mentor others and set technical direction.
+J0444,"Staff Software Engineer, Full Stack",PaperHealth,Remote,staff,aws;graphql;react,Join a small team building fullstack infrastructure from scratch. Strong ownership expected.
+J0445,Senior Infrastructure Engineer,NimbusFoods,Toronto,senior,terraform;docker;aws,Help us modernize a legacy devops stack; you will mentor others and set technical direction.
+J0446,UI Engineer,NimbusPay,Toronto,mid,webpack;typescript;html;nextjs;css,Join a small team building frontend infrastructure from scratch. Strong ownership expected.
+J0447,Senior Application Security Engineer,NimbusGrid,Remote,senior,aws;threat-modeling;python;iam;penetration-testing;linux,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0448,Platform Engineer,AtlasLabs,Bangalore,mid,postgres;docker;microservices,"You will design and ship backend services used by millions, working closely with product."
+J0449,Senior Machine Learning Engineer,BlueLabs,Austin,senior,machine-learning;transformers;kubernetes;python;pytorch;mlops,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0450,Senior Cloud Engineer,MapleHealth,Seattle,senior,linux;ci-cd;terraform;aws;prometheus,Join a small team building devops infrastructure from scratch. Strong ownership expected.
+J0451,Senior DevOps Engineer,AtlasHealth,Austin,senior,docker;go;aws,Help us modernize a legacy devops stack; you will mentor others and set technical direction.
+J0452,Senior Infrastructure Engineer,AtlasLogic,Remote,senior,go;ci-cd;terraform;gcp;prometheus,We are scaling our devops platform and need someone who cares about reliability and clean code.
+J0453,Senior Cloud Engineer,BlueLogic,Austin,senior,ci-cd;docker;gcp;linux;go,Join a small team building devops infrastructure from scratch. Strong ownership expected.
+J0454,Product Data Scientist,AtlasLogic,Austin,mid,r;tableau;machine-learning;experimentation,Join a small team building data science infrastructure from scratch. Strong ownership expected.
+J0455,Decision Scientist,BrightWorks,Austin,mid,sql;statistics;tableau,Help us modernize a legacy data science stack; you will mentor others and set technical direction.
+J0456,Staff Product Engineer,MapleFoods,Bangalore,staff,python;aws;docker;postgres;nodejs,We are scaling our fullstack platform and need someone who cares about reliability and clean code.
+J0457,Senior Applied Scientist,BrightSystems,Remote,senior,llm;python;kubernetes;mlops;machine-learning,We are scaling our ml platform and need someone who cares about reliability and clean code.
+J0458,UI Engineer,CloudRobotics,San Francisco,mid,html;typescript;webpack;css;nextjs;javascript,We are scaling our frontend platform and need someone who cares about reliability and clean code.
+J0459,Staff Data Engineer,QuietHarbor,Remote,staff,snowflake;aws;kafka;sql,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0460,Senior Security Engineer,BlueFreight,Bangalore,senior,aws;python;threat-modeling;security;iam;linux,We are scaling our security platform and need someone who cares about reliability and clean code.
+J0461,"Software Engineer, Web",NimbusHealth,Remote,mid,typescript;javascript;graphql;css,Help us modernize a legacy frontend stack; you will mentor others and set technical direction.
+J0462,Cloud Engineer,MapleSystems,New York,mid,kubernetes;ci-cd;docker;terraform;linux,"You will design and ship devops services used by millions, working closely with product."
+J0463,Senior AI Engineer,PaperLogic,Remote,senior,llm;pytorch;deep-learning;python;transformers,We are scaling our ml platform and need someone who cares about reliability and clean code.
+J0464,Senior Security Engineer,MapleLabs,Toronto,senior,python;penetration-testing;security;iam,"You will design and ship security services used by millions, working closely with product."
+J0465,Senior API Engineer,BluePay,London,senior,sql;microservices;docker,We are scaling our backend platform and need someone who cares about reliability and clean code.
+J0466,Staff React Native Developer,SilverHarbor,Remote,staff,kotlin;graphql;swift;ios,Help us modernize a legacy mobile stack; you will mentor others and set technical direction.
+J0467,"Software Engineer, Web",AtlasPay,Seattle,mid,graphql;javascript;css,Join a small team building frontend infrastructure from scratch. Strong ownership expected.
+J0468,Decision Scientist,QuietWorks,Seattle,mid,sql;pandas;machine-learning;statistics,"You will design and ship data science services used by millions, working closely with product."
+J0469,Junior ML Engineer,BrightGrid,London,junior,machine-learning;python;numpy;deep-learning;llm;pytorch,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0470,Senior Data Platform Engineer,MapleFreight,New York,senior,kafka;sql;aws;spark,We are scaling our data eng platform and need someone who cares about reliability and clean code.
+J0471,Senior Cloud Security Engineer,CloudRobotics,Bangalore,senior,iam;threat-modeling;security;aws,"You will design and ship security services used by millions, working closely with product."
+J0472,Junior Infrastructure Engineer,SilverAnalytics,Remote,junior,gcp;linux;go;docker,"You will design and ship devops services used by millions, working closely with product."
+J0473,Frontend Engineer,MapleAnalytics,Remote,mid,javascript;typescript;webpack;react;accessibility;nextjs,Help us modernize a legacy frontend stack; you will mentor others and set technical direction.
+J0474,AI Engineer,BrightHarbor,Remote,mid,numpy;mlops;python;pytorch;llm;machine-learning,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0475,Senior iOS Engineer,NimbusSystems,Austin,senior,graphql;react-native;kotlin;swift;ios;android,Help us modernize a legacy mobile stack; you will mentor others and set technical direction.
+J0476,Junior Data Engineer,IronPay,San Francisco,junior,kafka;aws;sql;airflow,Join a small team building data eng infrastructure from scratch. Strong ownership expected.
+J0477,API Engineer,IronRobotics,Seattle,mid,sql;postgres;java;kafka;microservices,We are scaling our backend platform and need someone who cares about reliability and clean code.
+J0478,Data Scientist,MapleHealth,Remote,mid,pandas;experimentation;sql;tableau;machine-learning;r,Join a small team building data science infrastructure from scratch. Strong ownership expected.
+J0479,Senior Site Reliability Engineer,CloudAnalytics,Berlin,senior,aws;linux;kubernetes;docker;gcp;terraform,Join a small team building devops infrastructure from scratch. Strong ownership expected.
+J0480,Product Engineer,NorthSystems,Remote,mid,python;react;graphql;postgres;typescript,"You will design and ship fullstack services used by millions, working closely with product."
+J0481,Senior Data Engineer,NimbusAnalytics,San Francisco,senior,snowflake;python;airflow;sql;aws,"You will design and ship data eng services used by millions, working closely with product."
+J0482,Cloud Engineer,OrbitHealth,New York,mid,gcp;linux;docker;kubernetes;aws;go,We are scaling our devops platform and need someone who cares about reliability and clean code.
+J0483,Data Platform Engineer,CloudHealth,Seattle,mid,spark;aws;sql;kafka;dbt,We are scaling our data eng platform and need someone who cares about reliability and clean code.
+J0484,Application Security Engineer,AtlasGrid,Remote,mid,linux;security;threat-modeling;penetration-testing,Help us modernize a legacy security stack; you will mentor others and set technical direction.
+J0485,"Junior Software Engineer, Full Stack",BlueWorks,San Francisco,junior,react;graphql;nodejs,Join a small team building fullstack infrastructure from scratch. Strong ownership expected.
+J0486,"Software Engineer, Web",BrightLogic,Remote,mid,graphql;javascript;html;nextjs,Join a small team building frontend infrastructure from scratch. Strong ownership expected.
+J0487,Decision Scientist,NorthGrid,Bangalore,mid,pandas;r;statistics;python;machine-learning,"You will design and ship data science services used by millions, working closely with product."
+J0488,Staff Product Engineer,IronHealth,Remote,staff,aws;react;python;docker;graphql,"You will design and ship fullstack services used by millions, working closely with product."
+J0489,Senior Data Platform Engineer,SilverHarbor,New York,senior,aws;kafka;sql;airflow;snowflake;spark,We are scaling our data eng platform and need someone who cares about reliability and clean code.
+J0490,Senior Data Platform Engineer,CloudHarbor,Austin,senior,aws;airflow;spark;sql;python,"You will design and ship data eng services used by millions, working closely with product."
+J0491,Staff Security Engineer,NorthFoods,Remote,staff,python;linux;iam;security,Join a small team building security infrastructure from scratch. Strong ownership expected.
+J0492,Staff Platform Engineer,AtlasWorks,Seattle,staff,postgres;python;docker,Join a small team building backend infrastructure from scratch. Strong ownership expected.
+J0493,Senior iOS Engineer,SilverPay,Bangalore,senior,graphql;kotlin;ios,Join a small team building mobile infrastructure from scratch. Strong ownership expected.
+J0494,Security Engineer,SilverLogic,Seattle,mid,iam;threat-modeling;python,Help us modernize a legacy security stack; you will mentor others and set technical direction.
+J0495,React Developer,OrbitLabs,Remote,mid,graphql;nextjs;typescript,Help us modernize a legacy frontend stack; you will mentor others and set technical direction.
+J0496,Senior Data Scientist,AtlasHealth,Remote,senior,r;tableau;machine-learning;sql;pandas,Join a small team building data science infrastructure from scratch. Strong ownership expected.
+J0497,Staff Machine Learning Engineer,BlueGrid,London,staff,deep-learning;kubernetes;machine-learning;python,Help us modernize a legacy ml stack; you will mentor others and set technical direction.
+J0498,Application Security Engineer,BlueLabs,London,mid,threat-modeling;iam;linux;penetration-testing;python,Help us modernize a legacy security stack; you will mentor others and set technical direction.
+J0499,Staff Application Security Engineer,CloudRobotics,Berlin,staff,threat-modeling;penetration-testing;iam;aws;linux;security,"You will design and ship security services used by millions, working closely with product."

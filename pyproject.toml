@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "two-tower-recommender"
-version = "0.1.0"
-description = "A two-tower (dual-encoder) JOB <-> CANDIDATE matcher in PyTorch."
+version = "0.2.0"
+description = "A practical two-tower (dual-encoder) recommender in PyTorch: train on your own data, serve over HTTP or in the browser."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -14,7 +14,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+serve = ["fastapi>=0.110", "uvicorn>=0.29"]
+dev = ["pytest", "fastapi>=0.110", "uvicorn>=0.29", "httpx"]
 
 [project.scripts]
 two-tower = "two_tower.cli:main"
