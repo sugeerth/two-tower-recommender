@@ -1,29 +1,162 @@
 # two-tower-recommender
 
-A **two-tower (dual-encoder)** JOB &harr; CANDIDATE matcher in PyTorch.
+A practical **two-tower (dual-encoder) recommender** in PyTorch. Give it two
+kinds of things that get matched, plus a log of which ones matched, and it
+learns to rank one against the other. Ranking is fast and works for
+**brand-new** queries and items without retraining.
 
-Each candidate and each job is encoded **independently** into a shared
-embedding space. Matching is then a simple **cosine similarity** between the
-two embeddings, which makes large-scale retrieval cheap: candidate (or job)
-embeddings can be precomputed once and served with fast approximate
-nearest-neighbor (ANN) search.
+Typical pairs it handles:
 
-Everything runs **offline and deterministically** (seeded synthetic data, no
-network, no pretrained downloads). Apple Silicon uses the MPS backend; CUDA and
-CPU are supported automatically.
+- candidates and jobs
+- users and products
+- questions and answers
+- buyers and listings
+
+**Live demo:** an interactive job matcher that runs the trained model in your
+browser ([`web/`](web/)). It is served from GitHub Pages once this repo is on
+`main` with Pages enabled (see [Deploy](#deploy)).
+
+```
+pip install -e ".[serve]"
+two-tower fit --queries candidates.csv --items jobs.csv --interactions applications.csv --out models/jobs
+two-tower recommend --model models/jobs --query "staff data engineer, spark, remote"
+two-tower serve --model models/jobs        # REST API + docs at http://localhost:8000/docs
+```
 
 ---
 
-## Use case: JOB &harr; CANDIDATE matching
+## What you need
 
-Given a pool of candidate profiles (skills, role, seniority) and a pool of job
-postings, we want to retrieve, for any candidate, the jobs they are most likely
-a good match for (and symmetrically, the best candidates for a job).
+You need three files, in CSV, JSON or JSONL:
 
-Ground-truth relevance is defined by skill overlap: a `(candidate, job)` pair is
-**relevant** when the Jaccard similarity of their skill sets meets a threshold.
-The model never sees this label directly during training — it only learns from
-sampled positive `(candidate, job)` match pairs via in-batch negatives.
+| File | Required columns | Example |
+|---|---|---|
+| **queries**: the side you search *from* | `id` + any feature columns | `C0001, "Data Engineer", senior, "spark;airflow;dbt", "4 years building pipelines"` |
+| **items**: the side you search *over* | `id` + any feature columns | `J0042, "Staff Data Engineer", Remote, "spark;kafka;aws"` |
+| **interactions**: positive matches (applied, hired, clicked, bought) | `query_id, item_id` | `C0001, J0042` |
+
+- Features can be free text, categories or tag lists. In CSV, write a tag list
+  with semicolons: `python;sql;docker`.
+- Columns are featurized automatically: words, word pairs and `field=value`
+  tags.
+- You don't need labels for non-matches. Other items in the same training
+  batch act as negatives (in-batch negatives).
+
+## Python API
+
+```python
+from two_tower import Recommender, RecommenderConfig, load_records, load_interactions
+
+jobs  = load_records("jobs.csv")              # {id: {field: value}}; dicts or plain strings both work
+cands = load_records("candidates.csv")
+apps  = load_interactions("applications.csv") # [(query_id, item_id), ...]
+
+rec = Recommender(RecommenderConfig(epochs=30)).fit(cands, jobs, apps, val_interactions=None)
+
+rec.recommend("C0001", k=10)                                     # known query (hides jobs they already applied to)
+rec.recommend({"headline": "SRE", "skills": ["k8s", "go"]}, k=5)  # brand-new profile, no retraining
+rec.recommend("python ml engineer", k=5, explain=True)           # free text; m.reasons lists shared words
+rec.recommend("C0001", filter_fn=lambda id, job: job["location"] == "Remote")  # business rules
+rec.recommend_queries("J0042", k=20)   # reverse direction: best candidates for a job
+rec.similar_items("J0042", k=5)        # more-like-this
+rec.add_items({"J9999": {...}})        # cold start: new posting is searchable immediately
+rec.remove_items(["J0001"])
+rec.evaluate(held_out_pairs, k=10)     # recall@k, hit_rate@k, ndcg@k, mrr
+rec.save("models/jobs"); rec = Recommender.load("models/jobs")
+rec.encode_items([...])                # raw embeddings, e.g. for FAISS, pgvector or Pinecone
+```
+
+`RecommenderConfig` exposes:
+
+- `embed_dim`, `hidden_dim`, `out_dim`
+- `temperature`
+- `share_embeddings`
+- `epochs`, `batch_size`, `lr`, `weight_decay`
+- `min_freq`, `bigrams`
+- `patience` (early stopping when you pass `val_interactions`)
+
+The defaults were tuned on the example below. Training runs on CPU, CUDA or
+Apple MPS.
+
+---
+
+## Practical example: job matching
+
+[`examples/job_matching/`](examples/job_matching/) uses a realistic-looking
+job board with:
+
+- 500 postings
+- 2,000 candidates
+- 7,000 applications
+
+The companies and people are fictional. The applications come from a hidden
+preference model that weighs role fit, skill overlap, seniority, location and
+remote preference, plus noise. Candidates often write skills as slang ("k8s",
+"golang", "ML") where the postings use canonical names.
+
+```bash
+python examples/job_matching/run.py   # about 10 s on a laptop CPU
+```
+
+The script trains, evaluates, runs a few searches, saves the model and exports
+the browser demo. To measure generalisation, 20% of the candidates are held out
+of training entirely and ranked against all 500 jobs:
+
+| Method | Recall@10 | NDCG@10 | MRR |
+|---|---:|---:|---:|
+| Random | 0.021 | 0.014 | 0.037 |
+| Popularity | 0.075 | 0.052 | 0.101 |
+| TF-IDF keyword match | 0.418 | 0.330 | 0.459 |
+| **Two-tower** | **0.546** | **0.431** | **0.543** |
+
+It also shows:
+
+- **Search from a new profile or plain text.**
+  `"senior python ml engineer, pytorch and llms"` returns Senior AI Engineer,
+  AI Engineer and Applied Scientist roles.
+- **Reverse search:** the best candidates for a given job.
+- **Cold start:** a newly added job with zero applications ranks in the top 4%
+  for a matching candidate, with no retraining.
+
+To try it on a bigger dataset, run
+`python examples/job_matching/make_data.py --candidates 20000 --jobs 5000`.
+
+---
+
+## Deploy
+
+| Target | How | What you get |
+|---|---|---|
+| **Browser (static)** | `two-tower export-web --model models/jobs --out web/model.json`, then host `web/` anywhere. [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publishes it to GitHub Pages on every push to `main`. Enable it under Settings → Pages → Source: *GitHub Actions*. | The query tower runs in JavaScript ([`web/twotower.js`](web/twotower.js)) over precomputed item vectors, with no server. A test checks it matches PyTorch to 1e-4. |
+| **Docker** | `docker build -t two-tower . && docker run -p 8000:8000 two-tower` | A REST API with the example model baked in. For your own model: `-v $PWD/models/mine:/model -e MODEL_DIR=/model`. |
+| **Render / Fly / Cloud Run / any container host** | [`render.yaml`](render.yaml) is a one-click Render blueprint. Other hosts just need the Dockerfile and the `PORT` env var. | A public HTTPS API. |
+| **Local** | `two-tower serve --model models/jobs` | Interactive docs at `/docs`. |
+
+### REST API
+
+| Method & path | Body / params | Returns |
+|---|---|---|
+| `GET /health` | | item, query and vocab counts |
+| `POST /recommend` | `{"query": "text or {fields}", "k": 10, "exclude": [], "explain": true}` or `{"query_id": "C0001"}` | ranked items with score and reasons |
+| `POST /recommend_queries` | `{"item": ...}` or `{"item_id": "J0042"}` | best queries for an item |
+| `GET /items/{id}/similar?k=10` | | similar items |
+| `POST /items` | `{"items": {"J9999": {...}}}` | adds or replaces items live (cold start) |
+| `DELETE /items/{id}` | | removes an item |
+
+```bash
+curl -X POST localhost:8000/recommend -H 'content-type: application/json' \
+  -d '{"query": {"headline": "Data Engineer", "skills": ["spark", "airflow"], "seniority": "senior"}, "k": 3}'
+```
+
+### Scaling notes
+
+- Item vectors are precomputed. One query costs one small MLP pass plus a
+  matrix-vector product: about 1 ms end to end for 10k items on one CPU core,
+  most of it encoding and sorting.
+- Past about 1M items, export `rec.encode_items(...)` into an ANN index (FAISS,
+  ScaNN, pgvector) and keep only the query tower online.
+- Retrain on a schedule as new interactions arrive. Between retrains, new
+  items are covered by `add_items` / `POST /items`.
 
 ---
 
@@ -126,82 +259,51 @@ the random baseline of `k / n_jobs`.
 
 ---
 
-## Install
+The generic `Recommender` trains with a **masked** variant of this loss
+(`losses.masked_in_batch_softmax_loss`). When the same item or query appears
+twice in a batch, the duplicate is not counted as a negative. That matters on
+real data, where popular items show up constantly.
+
+---
+
+## Project layout
+
+```
+two_tower/
+  recommender.py   high-level Recommender: fit / recommend / evaluate / save / export_web
+  features.py      record -> tokens (mirrored in web/twotower.js)
+  io.py            CSV / JSON / JSONL loaders
+  server.py        FastAPI app (two-tower serve, Docker)
+  model.py         TextTower + TwoTowerModel
+  losses.py        in-batch softmax (plain + masked)
+  cli.py           two-tower {fit,recommend,serve,export-web,train,evaluate,match}
+  data.py, train.py, eval.py, retrieval.py   original synthetic-data pipeline (still supported)
+examples/job_matching/   realistic dataset generator + end-to-end script
+web/                     static browser demo (index.html, twotower.js, model.json)
+tests/                   pytest suite, including the JS/PyTorch parity test
+```
+
+The original synthetic quick-start commands still work:
+`python -m two_tower train`, `evaluate` and `match`.
+
+## Develop
 
 ```bash
-# Python 3.12 recommended
-python3 -m venv .venv
-source .venv/bin/activate
-
-# CPU-only PyTorch (matches CI); omit the index URL for GPU/MPS wheels
-pip install torch --index-url https://download.pytorch.org/whl/cpu
-
-# install this package (with dev extras for tests)
+python3 -m venv .venv && source .venv/bin/activate
+pip install torch --index-url https://download.pytorch.org/whl/cpu   # or a CUDA/MPS wheel
 pip install -e ".[dev]"
+python -m pytest -q
 ```
 
-## Usage
+## Ideas for extending
 
-The package is runnable as a module via its CLI:
-
-```bash
-# Train a model and save a checkpoint
-python -m two_tower train --epochs 5 --batch-size 128 --lr 1e-3 --seed 0 --out model.pt
-
-# Evaluate a saved checkpoint
-python -m two_tower evaluate --checkpoint model.pt --k 10
-
-# Retrieve top-k jobs for a candidate (trains a quick model if no checkpoint given)
-python -m two_tower match --candidate 0 --k 5 --checkpoint model.pt
-```
-
-`match` prints the candidate's text followed by the top-k job texts and their
-cosine scores.
-
-### Library usage
-
-```python
-from two_tower import train, TrainConfig, get_device
-
-device = get_device()                 # MPS > CUDA > CPU
-result = train(TrainConfig(epochs=5, seed=0), device=device)
-print(result.history[-1])             # {'epoch': ..., 'loss': ..., 'recall_at_k': ..., 'mrr': ...}
-```
-
----
-
-## Sample results
-
-Trained for 5 epochs on the seeded synthetic dataset (`seed=0`, `n_jobs=200`,
-`n_candidates=400`, `k=10`) — reproducible with `python -m two_tower train --epochs 5 --seed 0`:
-
-| Metric      | Random baseline   | Two-tower model |
-|-------------|-------------------|-----------------|
-| Recall@10   | 0.05 (`k/n_jobs`) | **0.32**        |
-| MRR         | low               | **1.00**        |
-| NDCG@10     | low               | **0.98**        |
-
-The model beats the random `Recall@10` baseline (`k/n_jobs = 0.05`) by ~6.5x.
-Note the Recall@10 *ceiling*: each candidate has ~32 relevant jobs, so the most
-relevant jobs that can fit in the top 10 is `10/32 ≈ 0.31` — the model is
-essentially at that cap, and `MRR ≈ 1.0` means the very top result is almost
-always a true match.
-
----
-
-## Extensions
-
-- **Swap the tower architecture.** Replace the `EmbeddingBag` tower with a
-  transformer encoder (or any sequence model) for richer text understanding,
-  keeping the same L2-normalized output and in-batch softmax loss.
-- **Add FAISS for ANN retrieval.** The `retrieval.Index` falls back to a
-  brute-force matmul but is structured to drop in a FAISS index (guarded
-  `try/except import`) for sub-linear search over millions of jobs.
-- **Plug in a real jobs dataset.** Swap the synthetic `generate_dataset` for
-  real candidate profiles and job postings; supply real positive match pairs
-  (applications, hires) and a relevance signal for evaluation.
-
----
+- **Richer towers.** Swap the `EmbeddingBag` for a small transformer, or a
+  frozen sentence encoder plus an MLP. Keep the L2-normalized output and the
+  loss unchanged.
+- **Hard negatives.** Mine near-misses from the current index and add them to
+  each batch.
+- **Re-ranking.** Feed the top 100 from the two-tower model into a
+  cross-encoder or a GBDT built on pair features.
 
 ## License
 

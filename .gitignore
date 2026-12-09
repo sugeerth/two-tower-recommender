@@ -32,3 +32,6 @@ htmlcov/
 .DS_Store
 .idea/
 .vscode/
+
+# Trained example model (rebuild with: python examples/job_matching/run.py)
+examples/job_matching/model/
