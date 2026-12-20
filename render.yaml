@@ -1,0 +1,7 @@
+# One-click deploy of the REST API on Render (https://render.com/deploy).
+services:
+  - type: web
+    name: two-tower-recommender
+    runtime: docker
+    plan: free
+    healthCheckPath: /health

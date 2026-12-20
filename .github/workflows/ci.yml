@@ -16,6 +16,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Set up Node (for the browser-port parity test)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
       - name: Install CPU PyTorch
         run: pip install torch --index-url https://download.pytorch.org/whl/cpu
 
@@ -24,3 +29,19 @@ jobs:
 
       - name: Run tests
         run: python -m pytest -q
+
+      - name: Run the job-matching example end to end
+        run: python examples/job_matching/run.py
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t two-tower .
+      - name: Smoke-test the API
+        run: |
+          docker run -d -p 8000:8000 --name api two-tower
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 2; done
+          curl -sf -X POST localhost:8000/recommend -H 'content-type: application/json' \
+            -d '{"query": "senior data engineer, spark and airflow", "k": 3}'

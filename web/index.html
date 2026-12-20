@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Tower Job Match</title>
+<meta name="claude:search" content="An interactive job matching demo: type a candidate profile or free text and a trained two-tower neural recommender ranks 500 sample job postings live in the browser. Shows a ranked list with score bars, shared skills and filters, plus held-out accuracy against keyword search. Similar to a job board search or a recommendation engine playground.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+/* VOICE work tool, precise and calm
+   IDEA a scientific plate: a specimen (the candidate) set against a ranked, measured series (the jobs)
+   PICTURE the live ranked list itself, each job with a prussian score rule and carmine shared skills
+   COLOUR white ground, ink #10131a, prussian #0b4f8a for structure, carmine #c1121f for matches; night #0f1217
+   TYPE Literata 600 display + Literata text
+   LAYOUT laptop: profile column left, ranked list right; phone: title, results, profile below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#5b6270,#9aa3b2);--rule:light-dark(#dfe3ea,#252b35);--panel:light-dark(#f5f7fa,#151a22);--blue:light-dark(#0b4f8a,#6fb0ec);--red:light-dark(#c1121f,#ff6b74);--redbg:light-dark(#fbe7e8,#3a1619)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:600;font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-weight:600;font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+.lede{max-width:64ch;color:var(--mute);margin:10px 0 0}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.kpi{display:flex;gap:28px;flex-wrap:wrap}
+.kpi div{white-space:nowrap}
+.kpi b{display:block;font-size:34px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi b.r{color:var(--red)}
+.kpi span{font-size:13px;color:var(--mute)}
+main .wrap{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
+aside{position:sticky;top:16px}
+.tabs{display:flex;gap:4px;margin-bottom:14px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:3px}
+.tabs button{flex:1;min-height:40px;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:9px 10px;min-height:44px}
+textarea{resize:vertical;min-height:84px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.check{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--ink);font-size:15px}
+.check input{width:20px;min-height:20px;height:20px;accent-color:var(--blue)}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13px;line-height:1;padding:7px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--blue)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.bar .f{display:flex;gap:8px;flex-wrap:wrap}
+.bar select{width:auto;min-width:9em}
+.count{font-size:14px;color:var(--mute)}
+ol{list-style:none;margin:0;padding:0}
+li.job{display:grid;grid-template-columns:2.2em minmax(0,1fr) 9.5em;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.rk{font-size:22px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums;line-height:1.2}
+.t{font-weight:600;font-size:17px;line-height:1.3}
+.m{font-size:14px;color:var(--mute)}
+.sk{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.sk span{font-size:13px;padding:3px 8px;border-radius:4px;background:var(--panel);border:1px solid var(--rule)}
+.sk span.hit{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.sc{align-self:center}
+.sc .v{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.track{height:8px;background:var(--panel);border-radius:4px;overflow:hidden;margin-top:4px}
+.track i{display:block;height:100%;background:var(--blue);border-radius:4px;transition:width .35s ease}
+.why{grid-column:2/4;font-size:13px;color:var(--mute)}
+.why b{color:var(--red);font-weight:400}
+.more{margin-top:14px;min-height:44px;padding:0 18px;border:1px solid var(--blue);border-radius:6px;background:none;color:var(--blue);font:inherit;cursor:pointer}
+.status{padding:40px 0;color:var(--mute)}
+.how .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.how{background:var(--panel);border-top:1px solid var(--rule)}
+.how ol{counter-reset:s}
+.how ol li{counter-increment:s;padding-left:2.2em;position:relative;margin-bottom:12px;max-width:62ch}
+.how ol li::before{content:counter(s);position:absolute;left:0;top:0;width:1.6em;height:1.6em;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;display:grid;place-items:center}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:400;color:var(--mute);font-size:14px}
+tr.us td{font-weight:600;color:var(--red)}
+td .mini{display:inline-block;height:6px;background:var(--blue);border-radius:3px;margin-right:8px;vertical-align:middle}
+tr.us td .mini{background:var(--red)}
+code{font-size:14px;background:var(--bg);padding:1px 5px;border-radius:4px;border:1px solid var(--rule);overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:12px;font-size:13px;line-height:1.5}
+footer{font-size:14px;color:var(--mute)}
+a{color:var(--blue)}
+@media(max-width:860px){main .wrap,.how .wrap{grid-template-columns:minmax(0,1fr)}aside{position:static;order:2}header .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){li.job{grid-template-columns:1.8em minmax(0,1fr)}.sc{grid-column:2}.why{grid-column:2}.rk{font-size:18px}th,td{padding:6px 4px;font-size:13px}.kpi b{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div>
+    <h1>Two-tower job match</h1>
+    <p class="lede">Describe a candidate and a trained two-tower recommender ranks every job posting. The model runs in your browser, with no server involved.</p>
+  </div>
+  <div class="kpi" id="kpi"><div><b id="k-ours">–</b><span>recall@10, two-tower</span></div><div><b id="k-kw" style="color:var(--mute)">–</b><span>keyword search</span></div></div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+  <aside class="panel" aria-label="Candidate profile">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-profile" aria-selected="true">Profile</button>
+      <button role="tab" id="tab-text" aria-selected="false">Free text</button>
+    </div>
+    <form id="profile" autocomplete="off">
+      <label for="f-headline">Headline</label>
+      <input id="f-headline" value="Site Reliability Engineer">
+      <label for="f-skills">Skills, comma separated</label>
+      <input id="f-skills" value="golang, k8s, terraform, prometheus">
+      <div class="row2">
+        <div><label for="f-seniority">Seniority</label>
+          <select id="f-seniority"><option>junior</option><option>mid</option><option selected>senior</option><option>staff</option></select></div>
+        <div><label for="f-location">Based in</label><select id="f-location"></select></div>
+      </div>
+      <label class="check" for="f-remote"><input type="checkbox" id="f-remote" checked> Open to remote</label>
+      <label for="f-summary">Summary</label>
+      <textarea id="f-summary">7 years running golang services on k8s</textarea>
+    </form>
+    <form id="freetext" hidden autocomplete="off">
+      <label for="f-text">Describe who you are or what you want</label>
+      <textarea id="f-text" rows="5">senior python ml engineer, pytorch and llms</textarea>
+      <p class="hint">Anything goes. The model only knows words it saw in training, so unseen words are ignored.</p>
+    </form>
+    <label for="f-example">Or load a candidate from the dataset</label>
+    <select id="f-example"><option value="">Choose a candidate…</option></select>
+    <div class="chips" id="presets" aria-label="Quick examples"></div>
+  </aside>
+
+  <section aria-label="Ranked jobs">
+    <div class="bar">
+      <span class="count" id="count">Loading the model…</span>
+      <div class="f">
+        <select id="flt-loc" aria-label="Filter by location"><option value="">Any location</option></select>
+        <select id="flt-sen" aria-label="Filter by seniority"><option value="">Any seniority</option><option>junior</option><option>mid</option><option>senior</option><option>staff</option></select>
+      </div>
+    </div>
+    <ol id="results"><li class="status" id="status">Loading the model…</li></ol>
+    <button class="more" id="more" hidden>Show 10 more</button>
+  </section>
+</div></main>
+
+<section class="band how"><div class="wrap">
+  <div>
+    <h2>How the ranking works</h2>
+    <ol>
+      <li>Each profile and each job is turned into tokens: words, word pairs and field tags such as <code>seniority=senior</code>.</li>
+      <li>Two small neural towers (an embedding bag, then an MLP) map candidates and jobs into the same 64-dimensional space. They are trained on past applications, so the model learns which signals actually predict a match: role, related skills, seniority and location.</li>
+      <li>Job vectors are computed once. A new profile costs one tower pass and a dot product with each job, which is why it updates as you type.</li>
+      <li>New postings need no retraining: encode them and add them to the index.</li>
+    </ol>
+    <p>Run it on your own data:</p>
+    <pre>two-tower fit --queries candidates.csv --items jobs.csv \
+  --interactions applications.csv --out models/jobs
+two-tower recommend --model models/jobs --query "staff data engineer, spark"
+two-tower serve --model models/jobs   # REST API on :8000</pre>
+  </div>
+  <div>
+    <h2 id="eval-title">Accuracy on unseen candidates</h2>
+    <p class="m" id="eval-note"></p>
+    <div style="overflow-x:auto"><table id="eval"></table></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">Sample data: the companies, candidates and applications are fictional, generated by <code>examples/job_matching/make_data.py</code>. Source: <a href="https://github.com/sugeerth/two-tower-recommender">github.com/sugeerth/two-tower-recommender</a>.</div></footer>
+
+<script src="twotower.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STOP = new Set("a an and are as at be by for from has have i in is it its of on or our the to us we will with you your yrs years year engineer looking want".split(" "));
+const LOCS = ["Remote","San Francisco","New York","Seattle","Austin","London","Berlin","Toronto","Bangalore"];
+const PRESETS = [
+  ["Data engineer", {headline:"Data Engineer", skills:"spark, airflow, dbt, snowflake", seniority:"mid", location:"London", remote:true, summary:"4 years building batch and streaming pipelines"}],
+  ["iOS dev", {headline:"iOS Engineer", skills:"swift, ios, graphql", seniority:"junior", location:"Toronto", remote:false, summary:"1 year shipping consumer iOS apps"}],
+  ["ML lead", {headline:"ML Engineer", skills:"torch, llms, mlops, python", seniority:"staff", location:"San Francisco", remote:true, summary:"12 years in ml, recently genai"}],
+  ["Frontend", {headline:"React Developer", skills:"reactjs, ts, css, nextjs", seniority:"senior", location:"New York", remote:true, summary:"6 years building web apps in js"}],
+];
+let model = null, tower = null, mode = "profile", shown = 10, ranked = [];
+const itemTok = [];
+
+for (const l of LOCS.slice(1)) $("f-location").insertAdjacentHTML("beforeend", `<option${l==="Berlin"?" selected":""}>${esc(l)}</option>`);
+for (const l of LOCS) $("flt-loc").insertAdjacentHTML("beforeend", `<option>${esc(l)}</option>`);
+$("presets").innerHTML = PRESETS.map((p, i) => `<button type="button" class="chip" data-p="${i}">${esc(p[0])}</button>`).join("");
+
+function profile() {
+  if (mode === "text") return $("f-text").value;
+  return {
+    headline: $("f-headline").value,
+    seniority: $("f-seniority").value,
+    location: $("f-location").value,
+    open_to_remote: $("f-remote").checked ? "yes" : "no",
+    skills: $("f-skills").value.split(/[,;]/).map((s) => s.trim()).filter(Boolean),
+    summary: $("f-summary").value,
+  };
+}
+
+function save() { try { localStorage.setItem("ttjm", JSON.stringify({mode, p: profile()})); } catch (e) {} }
+function fill(p) {
+  $("f-headline").value = p.headline || "";
+  $("f-skills").value = Array.isArray(p.skills) ? p.skills.join(", ") : (p.skills || "");
+  $("f-seniority").value = p.seniority || "mid";
+  if (LOCS.includes(p.location)) $("f-location").value = p.location;
+  $("f-remote").checked = p.remote === true || p.open_to_remote === "yes";
+  $("f-summary").value = p.summary || "";
+}
+function setMode(m) {
+  mode = m;
+  $("tab-profile").setAttribute("aria-selected", m === "profile");
+  $("tab-text").setAttribute("aria-selected", m === "text");
+  $("profile").hidden = m !== "profile";
+  $("freetext").hidden = m !== "text";
+}
+
+function run() {
+  if (!tower) return;
+  const p = profile();
+  const qt = new Set(TwoTower.featurize(p).filter((t) => !t.includes("_") && !t.includes("=") && !STOP.has(t) && !/^\d+$/.test(t) && tower.stoi.has(t)));
+  const loc = $("flt-loc").value, sen = $("flt-sen").value;
+  ranked = tower.rank(p).filter(({n}) => {
+    const r = model.items[n].record;
+    return (!loc || r.location === loc) && (!sen || r.seniority === sen);
+  });
+  const top = ranked.length ? ranked[0].score : 1, low = ranked.length ? ranked[ranked.length - 1].score : 0;
+  $("count").textContent = `${ranked.length} of ${model.items.length} jobs, best match first`;
+  $("results").innerHTML = ranked.length ? ranked.slice(0, shown).map(({n, score}, i) => {
+    const it = model.items[n], r = it.record, sk = [].concat(r.skills || []);
+    const shared = [...new Set(itemTok[n].filter((t) => qt.has(t)))].sort((a, b) => tower.stoi.get(b) - tower.stoi.get(a)).slice(0, 6);
+    const w = Math.max(4, 100 * (score - low) / ((top - low) || 1));
+    return `<li class="job"><div class="rk">${i + 1}</div><div><div class="t">${esc(r.title)}</div>
+      <div class="m">${esc(r.company)} · ${esc(r.location)} · ${esc(r.seniority)}</div>
+      <div class="sk">${sk.map((s) => `<span class="${qt.has(String(s).toLowerCase()) ? "hit" : ""}">${esc(s)}</span>`).join("")}</div></div>
+      <div class="sc"><div class="v">${score.toFixed(3)}</div><div class="track"><i style="width:${w.toFixed(1)}%"></i></div></div>
+      ${shared.length ? `<div class="why">Shared words: <b>${shared.map(esc).join(", ")}</b></div>` : `<div class="why">No shared words: matched on learned similarity</div>`}</li>`;
+  }).join("") : `<li class="status">No jobs match these filters.</li>`;
+  $("more").hidden = ranked.length <= shown;
+  save();
+}
+
+let timer = 0;
+const later = () => { clearTimeout(timer); timer = setTimeout(() => { shown = 10; run(); }, 120); };
+document.querySelectorAll("#profile input, #profile select, #profile textarea, #f-text").forEach((el) => el.addEventListener("input", later));
+$("flt-loc").addEventListener("change", later);
+$("flt-sen").addEventListener("change", later);
+$("tab-profile").addEventListener("click", () => { setMode("profile"); later(); });
+$("tab-text").addEventListener("click", () => { setMode("text"); later(); });
+$("more").addEventListener("click", () => { shown += 10; run(); });
+$("presets").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (!b) return; setMode("profile"); fill(PRESETS[+b.dataset.p][1]); later(); });
+$("f-example").addEventListener("change", (e) => { const ex = model && model.examples[+e.target.value]; if (!ex) return; setMode("profile"); fill(ex.record); later(); });
+document.querySelectorAll("form").forEach((f) => f.addEventListener("submit", (e) => e.preventDefault()));
+
+try { const s = JSON.parse(localStorage.getItem("ttjm") || "null"); if (s) { if (s.mode === "text") { setMode("text"); $("f-text").value = s.p; } else fill(s.p); } } catch (e) {}
+
+function renderEval(meta) {
+  const b = meta.baselines; if (!b) return;
+  const names = Object.keys(b), cols = Object.keys(b[names[0]]);
+  const max = Math.max(...names.map((n) => b[n][cols[0]]));
+  $("k-ours").textContent = b["two-tower"][cols[0]].toFixed(2);
+  $("k-kw").textContent = b["tf-idf keywords"][cols[0]].toFixed(2);
+  $("eval-note").textContent = `${meta.n_test_queries} candidates held out of training entirely, ranked against all ${meta.n_items} jobs. Higher is better.`;
+  $("eval").innerHTML = `<thead><tr><th>Method</th>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>` +
+    names.map((n) => `<tr class="${n === "two-tower" ? "us" : ""}"><td>${esc(n)}</td>${cols.map((c, j) =>
+      `<td>${j === 0 ? `<span class="mini" style="width:${(60 * b[n][c] / max).toFixed(0)}px"></span>` : ""}${b[n][c].toFixed(3)}</td>`).join("")}</tr>`).join("") + "</tbody>";
+}
+
+async function load() {
+  const res = await fetch("model.json");
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const reader = res.body.getReader(); const parts = []; let got = 0;
+  for (;;) {
+    const {done, value} = await reader.read(); if (done) break;
+    parts.push(value); got += value.length;
+    $("status").textContent = `Loading the model… ${(got / 1e6).toFixed(1)} MB`;
+  }
+  model = JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+  tower = new TwoTower.QueryTower(model);
+  model.items.forEach((it, n) => { itemTok[n] = TwoTower.featurize(it.record); });
+  $("f-example").insertAdjacentHTML("beforeend", model.examples.map((ex, i) =>
+    `<option value="${i}">${esc(ex.id)} · ${esc(ex.record.headline)} · ${esc(ex.record.seniority)}</option>`).join(""));
+  renderEval(model.meta || {});
+  run();
+}
+load().catch((e) => { $("status").textContent = "Could not load the model: " + e.message; $("count").textContent = ""; });
+}
+</script>
+</body>
+</html>
