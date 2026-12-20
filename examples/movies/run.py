@@ -220,6 +220,10 @@ def main() -> None:
     out = rec.export_web(ROOT / "web" / "movies.json", items=web_items, examples=examples, meta=meta,
                          query_builder={"type": "history", "fields": FIELDS, "max_len": 50, "history_field": "liked_ids"})
     rec.save(HERE / "model")
+    # The agent's movie tool re-applies the same tuned blend at serving time.
+    import json
+    (HERE / "model" / "trend.json").write_text(json.dumps(
+        {"weight": best_w, "as_of": fmt(cutoff), "trend": {m: round(float(trend_test[col[m]]), 4) for m in item_ids}}))
     print(f"\nexported {out} ({out.stat().st_size / 1e6:.1f} MB); total {time.time() - t0:.0f}s")
 
 

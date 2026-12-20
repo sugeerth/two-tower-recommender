@@ -123,6 +123,42 @@ To try it on a bigger dataset, run
 
 ---
 
+## A Claude agent over the recommenders, run on Temporal
+
+`two_tower/agent/` wraps the trained models as tools for a Claude agent and runs it as a
+[Temporal](https://temporal.io) workflow. Each Claude call and each tool call is a durable
+activity: if the worker crashes mid-conversation, the chat resumes where it left off, and
+failed API calls retry with backoff.
+
+| Tool | Backed by |
+|---|---|
+| `search_jobs`, `find_candidates_for_job` | `examples/job_matching` model |
+| `recommend_movies` (fuzzy title match + trending blend) | `examples/movies` model |
+| `recommend_books` | `examples/books` model, if trained |
+| `search_help_center` (TF-IDF + two-tower hybrid) | `examples/helpdesk` model |
+
+```bash
+pip install -e ".[agent]"
+python examples/job_matching/run.py && python examples/helpdesk/run.py   # train models you want as tools
+ant auth login   # or set ANTHROPIC_API_KEY
+python -m two_tower.agent dev          # local Temporal server + worker + chat REPL in one process
+```
+
+Against a real Temporal cluster, run `python -m two_tower.agent worker` (reads `TEMPORAL_ADDRESS`,
+`TEMPORAL_NAMESPACE`) and chat with `python -m two_tower.agent chat --id my-session`; the same id
+reattaches to the same conversation. Workflow design:
+
+- **`chat` update**: one user turn in, the agent's reply out. A validator rejects empty messages
+  and turns are serialised with a lock.
+- **Agent loop** (`_turn`): call Claude, run every `tool_use` block as a parallel activity, send all
+  results back in one message, stop on `end_turn` (max 12 steps per turn).
+- **Queries** `transcript` and `usage`; **signal** `close`; continue-as-new once history grows.
+- Workflow code never imports torch or anthropic: activities are referenced by name.
+- Claude calls use `claude-opus-5-5` (override with `TT_AGENT_MODEL`, effort with `TT_AGENT_EFFORT`),
+  prompt caching, and server-side refusal fallback (`fallbacks="default"`). 4xx errors are non-retryable.
+
+---
+
 ## Deploy
 
 | Target | How | What you get |
@@ -278,7 +314,13 @@ two_tower/
   losses.py        in-batch softmax (plain + masked)
   cli.py           two-tower {fit,recommend,serve,export-web,train,evaluate,match}
   data.py, train.py, eval.py, retrieval.py   original synthetic-data pipeline (still supported)
+  history.py       liked-items query builder (YouTube-DNN style) + sequence examples
+  benchmark.py     baselines (random, popularity, TF-IDF, item-kNN) and metrics
+  agent/           Claude agent on Temporal: tools.py, activities.py, workflow.py, __main__.py
 examples/job_matching/   realistic dataset generator + end-to-end script
+examples/movies/         MovieTweetings, time-based split, trending blend
+examples/books/          goodbooks-10k reader histories
+examples/helpdesk/       help-center article search, unseen-phrasing eval
 web/                     static browser demo (index.html, twotower.js, model.json)
 tests/                   pytest suite, including the JS/PyTorch parity test
 ```
