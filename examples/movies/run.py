@@ -172,7 +172,7 @@ def main() -> None:
     val_ex = {q: set(r[cfg.history_field]) for q, r in val_q.items()}
     trend_val, trend_test = trend(val_start), trend(cutoff)
     best_w, best = 0.0, -1.0
-    for w in (0.0, 0.1, 0.2, 0.3, 0.5, 0.8, 1.2):
+    for w in (0.0, 0.3, 1.0, 2.0, 3.0, 5.0, 8.0, 15.0, 30.0):
         base = tower(val_q)
         score = compare({"x": lambda qids, b=base, w=w: b(qids) + w * trend_val}, val_rel, item_ids, K, val_ex)["x"][f"recall@{K}"]
         print(f"  blend w={w:<4} val recall@{K}={score:.3f}")
